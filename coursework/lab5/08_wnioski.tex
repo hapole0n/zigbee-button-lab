@@ -1,0 +1,17 @@
+\section{Wnioski}
+Sparowaliśmy bramę ZBBridge-P, przycisk SNZB-01P, żarówkę i~przekaźnik DUALR3. Żarówką i~kanałami przekaźnika sterowaliśmy też z~aplikacji eWeLink. Jeden przycisk z~trzema rodzajami naciśnięcia wystarcza do uruchamiania różnych scen. Mogą one dotyczyć żarówki ZigBee, ale też przekaźnika DUALR3, który pracuje w~sieci Wi-Fi. Przy kilku akcjach w~jednej scenie ważna jest ich kolejność. Scena \kod{2tap_OFF_ON} kończy się wyłączeniem, dlatego nie przełącza kanałów, tylko zostawia oba wyłączone.
+
+Ta sama scena może łączyć urządzenia, które inaczej komunikują się z~aplikacją. Przycisk i~żarówka łączą się z~nią przez bramę ZBBridge-P, a~DUALR3 przez Wi-Fi. W~ustawieniach sceny tej różnicy nie widać: urządzenie wybiera się z~nazwy, a~potem wskazuje się stan albo parametry światła.
+
+Sceny żarówki działały tak, jak je ustawiliśmy. Jednym przyciskiem dało się włączyć światło niebieskie, białe ciepłe albo je zgasić. Sceny producenta dają gotowe ustawienia do domu, a~własną sceną można wyłączyć wszystko jednym naciśnięciem.
+
+Najsłabszym miejscem były opóźnienia. Przy scenach z~przyciskiem czekaliśmy na reakcję kilka sekund, a~sceny wyłączające kanały po 1, 2 i~3~min wykonywały się później, niż ustawiliśmy. Całość działała tak samo niestabilnie jak podczas laboratorium 4, gdzie używaliśmy pilota radiowego 433~MHz i~urządzeń Wi-Fi.
+
+\subsection{Napotkane trudności}\label{sub:trudnosci}
+\begin{description}
+\item[W1.] Opóźnienia. Sceny z~przyciskiem działały z~wyraźnym opóźnieniem, ok. 3–10~s od naciśnięcia. Sceny wyłączające kanały po 1, 2 i~3~min wykonywały się ponad 30~s później, niż ustawiliśmy. Żarówka też reagowała z~opóźnieniem na zmiany w~aplikacji. Przy scenach z~opóźnieniem czas może więc być niedokładny.
+\item[W2.] Parowanie. Bramy, przycisku i~żarówki nie udało się sparować od razu. Ostatecznie sparowaliśmy wszystkie urządzenia (rys.~\ref{rys:r03a_lista_urzadzen} i~\ref{rys:r03b_lista_urzadzen_zarowka}).
+\item[W3.] Łączność i~telefon. Połączenie Wi-Fi z~urządzeniami się zrywało. W~zespole tylko jedna osoba ma telefon z~Androidem, pozostali mają iPhone'y. Pracowaliśmy więc na jednym telefonie i~nie mogliśmy sprawdzić, czy na innym byłoby lepiej.
+\end{description}
+
+Mimo tych problemów wykonaliśmy zadania zebrane w~tabeli~\ref{tab:zestawienie}.
