@@ -1,0 +1,25 @@
+# Scenes of laboratory 5, 14 December 2026, copied from the screens and the report. Times in seconds.
+# press: click, double, long or app (a virtual button in the telephone). Steps run one after the other.
+devices: [Outlet1, Outlet2, lamp]        # two channels of a Wi-Fi relay and a Zigbee lamp
+scenes:
+  1tap_ON:       {press: click,  do: [{Outlet1: on}]}
+  2tap_OFF:      {press: double, do: [{Outlet1: off}]}
+  2tap_OFF_ON:   {press: double, do: [{Outlet1: on, Outlet2: on}, {Outlet1: off, Outlet2: off}]}
+  1tap_off_1min: {press: click,  do: [{wait: 60}, {Outlet1: off}]}
+  2tap_off_2min: {press: double, do: [{wait: 120}, {Outlet2: off}]}
+  Hold_3min_off: {press: long,   do: [{wait: 180}, {lamp: off}]}
+  Led_1min_on:   {press: app,    do: [{wait: 60}, {lamp: on}]}
+  Led_1min_off:  {press: app,    do: [{wait: 60}, {lamp: off}]}
+  blue:          {press: click,  do: [{lamp: blue 25 %}]}
+  warm white:    {press: double, do: [{lamp: warm white 75 %}]}
+  lamp off:      {press: long,   do: [{lamp: off}]}
+  all off:       {press: long,   do: [{Outlet1: off, Outlet2: off, lamp: off}]}
+# What the report says about time. Estimated by the group, nobody used a stopwatch.
+estimated:
+  press_to_relay_s: [3, 10]
+  delayed_scenes_late_by_more_than_s: 30
+# Clock of the history of the button, three presses of the test.
+history:
+  - {time: "15:48:20", press: click}
+  - {time: "15:48:22", press: double}
+  - {time: "15:48:30", press: long}
