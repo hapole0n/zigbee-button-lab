@@ -1,3 +1,4 @@
+import binascii
 import random
 
 import pytest
@@ -100,3 +101,15 @@ def test_checksum_sees_every_damage_up_to_three_bits():
         pairs.setdefault(bits[i] ^ bits[j], []).append({i, j})
     sets = {frozenset(a | b) for v in pairs.values() for a, b in itertools.combinations(v, 2)}
     assert u["4"] == len(sets)
+
+
+def test_checksum_against_another_implementation():
+    """The standard library has the mirrored variant of the same polynomial."""
+    r = random.Random(3)
+
+    def mirrored(value, bits):
+        return int(f"{value:0{bits}b}"[::-1], 2)
+
+    for _ in range(300):
+        data = r.randbytes(r.randint(1, 120))
+        assert fcs(data) == mirrored(binascii.crc_hqx(bytes(mirrored(b, 8) for b in data), 0), 16)
