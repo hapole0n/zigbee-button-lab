@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import sys
 from pathlib import Path
 
 from .button import study as button_study
@@ -33,7 +35,8 @@ def heal(a):
         p = net.press()
         clock = f"at {(began - start) / 1000:4.1f} s: " if i >= 3 else ""
         way = " > ".join(["button", *net.way(net.parent, net.bridge)])
-        print(f"press {i - 2 if i > 2 else i} {clock}" + (f"light after {p.ms:.0f} ms, way: {way}" if p.ok else f"nothing, the button gives up after {p.ms:.0f} ms"))
+        why = "nobody finds a way to the bridge" if any(e.kind == "no route" for e in p.events) else "the neighbour does not answer"
+        print(f"press {i - 2 if i > 2 else i} {clock}" + (f"light after {p.ms:.0f} ms, way: {way}" if p.ok else f"nothing, {why} ({p.ms:.0f} ms)"))
         if a.events:
             for e in p.events:
                 print(f"   {e.t - began:9.2f} ms  {e.kind:10} {e.a:13} {e.b}")
@@ -87,7 +90,9 @@ def main(argv=None):
                            {"Outlet1": "on", "Outlet2": "on", "lamp": "on"}, a.late)
             for s in steps:
                 print(f"{int(s.t) // 60}:{int(s.t) % 60:02d}  {s.scene:14} {s.device:8} {s.state}")
-    except (FrameError, ValueError) as e:
+    except BrokenPipeError:                                   # somebody reads only the first lines, for example with head
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+    except (FrameError, ValueError, OSError) as e:
         ap.exit(2, f"beelab: {e}\n")
 
 
