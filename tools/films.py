@@ -28,8 +28,8 @@ from beelab.study import PAUSE_MS, sockets  # noqa: E402
 ASSETS, BUILD = ROOT / "docs/assets", ROOT / "build"
 SEED = 4
 NIGHT, YELLOW, PALE = (13, 18, 46), (255, 222, 90), (255, 255, 225)
-WARM, BLUE = (1.0, .78, .48), (.10, .30, 1.45)
-KITCHEN, LIVING, STUDY = tuple(.8 * c for c in WARM), tuple(.85 * c for c in WARM), (.2, .5, .55)
+WARM, BLUE = (1.35, 1.03, .62), (.13, .40, 1.9)
+KITCHEN, LIVING, STUDY = (.85, .66, .4), (.85, .66, .4), (.2, .5, .55)
 PLACE = {"hall lamp": (5.5, 1.9, 2.15), "bedroom lamp": (1.9, 2.1, 2.15), "kitchen lamp": (5.8, 5.9, 2.15), "button": (3.3, .11, 1.23), "bridge": (10.9, .36, .88), "socket 1": (1.2, 4.0, .45)}
 SHORT = {"hall lamp": "hall", "bedroom lamp": "bedroom", "kitchen lamp": "kitchen", "socket 1": "socket"}
 
@@ -148,9 +148,16 @@ def dots(s, a, b, colour, part=1.0, gap=7, size=1):
         s.d.rectangle([round(x) - size, round(y) - size, round(x) + size, round(y) + size], fill=colour, outline=o.BLACK if size > 1 else None)
 
 
-def ring(s, at, r, colour, width=2):
-    if r > 3:
-        s.d.ellipse([round(at[0] - r), round(at[1] - r / 2), round(at[0] + r), round(at[1] + r / 2)], outline=colour, width=width)
+def ring(s, at, r, colour, box, width=2):
+    """A flat circle around a sender, cut at the edge of the picture."""
+    if r <= 3:
+        return
+    n = max(24, int(r))
+    points = [(at[0] + r * np.cos(6.2832 * i / n), at[1] + r / 2 * np.sin(6.2832 * i / n)) for i in range(n + 1)]
+    inside = [box.x + 1 < x < box.r - 2 and box.y + 1 < y < box.b - 2 for x, y in points]
+    for i in range(n):
+        if inside[i] and inside[i + 1]:
+            s.d.line([tuple(map(round, points[i])), tuple(map(round, points[i + 1]))], fill=colour, width=width)
 
 
 def tag(s, x, y, text, on=True, f="small"):
@@ -166,7 +173,7 @@ class Story:
     PIC = Box(14, 34, 566, 352)
 
     def __init__(self):
-        self.film, self.stage = Film("heal"), Stage(self.PIC.w, self.PIC.h, 75, 196)
+        self.film, self.stage = Film("heal"), Stage(self.PIC.w, self.PIC.h, 75, 182)
         self.colour = {"hall lamp": WARM, "bedroom lamp": None, "kitchen lamp": KITCHEN}
         self.people = {"red": (3.3, .62, 3, 0.0, 0.0)}
         self.log: list[list] = []
@@ -190,10 +197,13 @@ class Story:
             dots(s, self.at(a), self.at(b), col, part)
         for name, r, col in rings:
             for q in (r, r - 16, r - 32):
-                ring(s, self.at(name), q, col)
-        for name, up in (("hall lamp", -44), ("bedroom lamp", -44), ("kitchen lamp", -44), ("bridge", 12), ("button", -30)):
+                ring(s, self.at(name), q, col, p)
+        for name, dx, dy in (("bedroom lamp", 0, -46), ("kitchen lamp", 0, -46), ("bridge", 0, 12), ("button", -42, -38)):
             x, y = self.at(name)
-            tag(s, x, y + up, name + (", no power" if name in self.dead else ""), name not in self.dead)
+            tag(s, x + dx, y + dy, name)
+        x, y = self.at("hall lamp")
+        text = "hall lamp, no power" if "hall lamp" in self.dead else "hall lamp"
+        tag(s, x + 14 + s.width(text, "small") / 2, y - 16, text, "hall lamp" not in self.dead)
         for x, y in letters:
             letter(s, x, y)
         for x, y in crosses:
@@ -275,12 +285,12 @@ class Story:
                 self.clock = back.t - start
                 if back.kind == "lost":
                     lost += 1
-                    self.log[-1] = [self.log[-1][0].ljust(24) + "--", (255, 110, 100)]
+                    self.log[-1] = [self.log[-1][0].ljust(25) + "--", (255, 110, 100)]
                     self.draw(1 if fast else 3, crosses=[b], trails=[(e.a, e.b, 1, col)])
                     if ("lost", e.a) in tell and lost % 4 == 1:
                         self.caption = tell["lost", e.a]
                 else:
-                    self.log[-1] = [self.log[-1][0].ljust(24) + "ok", o.GREEN]
+                    self.log[-1] = [self.log[-1][0].ljust(25) + "ok", o.GREEN]
             elif e.kind == "scan":
                 self.caption = tell.get("scan", self.caption)
                 self.write(t, f"scan, {e.ms:.0f} ms", YELLOW)
@@ -312,6 +322,7 @@ class Story:
                     self.draw(rings=[(e.a, 22 * j, YELLOW)])
             elif e.kind == "answer":
                 self.write(t, "way found", o.GREEN)
+                self.caption = tell.get("answer", self.caption)
             elif e.kind == "bridge":
                 self.write(t, "bridge decides", YELLOW)
                 n = 2 if fast else round(.4 * f)
@@ -374,8 +385,9 @@ def heal():
         s.clock, s.note, s.log = 0, f"press {k}, at {(k - 1) * PAUSE_MS / 1000:.0f} s", []
         s.caption = [f"Press {k}. The button calls the hall lamp four times.", f"Press {k}, two seconds later. The same.", f"Press {k}. Once more the button calls the hall lamp."][k - 1]
         s.click()
-        s.play(p, start, fast=k == 2, tell={"scan": "Three presses without an answer: it looks for a new neighbour.", "beacon": "The bedroom lamp is the loudest. The button joins it.",
-                                          ("lost", "bedroom lamp"): "The bedroom lamp still knows the old way. Four calls, no answer.", "ask": "It asks everybody for a new way. The kitchen lamp has one."} if k == 3 else None)
+        s.play(p, start, fast=k == 2, tell={"scan": "Three presses without an answer: it looks for a new neighbour.", "beacon": "The bedroom lamp has the best signal. The button joins it.",
+                                          ("lost", "bedroom lamp"): "The bedroom lamp still knows the old way. Four calls, no answer.", "ask": "It asks everybody for a new way. The kitchen lamp has one.",
+                                          "answer": "The message goes through the kitchen to the bridge and back."} if k == 3 else None)
         s.rest()
         if not p.ok:
             s.caption = "Nobody answers, no light." if k == 1 else "Again nothing."
@@ -384,14 +396,14 @@ def heal():
     s.way = ["button", *net.way(net.parent, net.bridge)]
     s.caption = f"Light after {p.ms:.0f} ms, on the third press. From now on {q.ms:.0f} ms."
     s.hold(3.2)
-    s.film.close(70)
+    s.film.close(82)
 
 
 # three buttons in the same flat, in real time ------------------------------------------------------------------------
 def help_():
     film, stage = Film("help"), Stage(264, 196, 36.5, 96, soft=5)
-    plans = (("1. a button that never looks", Habits(lost_after=10 ** 6), 0, "hall lamp"), ("2. looks after three presses", Habits(lost_after=3), 0, "hall lamp"),
-             ("3. never looks, but paired at a socket", Habits(lost_after=10 ** 6), 1, "socket 1"))
+    plans = (("1. never looks", Habits(lost_after=10 ** 6), 0, "hall lamp"), ("2. looks after three presses", Habits(lost_after=3), 0, "hall lamp"),
+             ("3. paired at a socket", Habits(lost_after=10 ** 6), 1, "socket 1"))
     runs = []
     for title, habits, count, parent in plans:
         net = Net(sockets(example(), count), "bedroom lamp", habits, SEED, parent)
@@ -439,7 +451,7 @@ def help_():
             if lines and lines[0][2] == (255, 110, 100):
                 cross(s, *at(parent), 6)
             for q in range(3):
-                ring(s, at("button"), 150 * rings - 12 * q, YELLOW, 1)
+                ring(s, at("button"), 150 * rings - 12 * q, YELLOW, b, 1)
             if n == 2:
                 x, y = at("socket 1")
                 tag(s, x, y - 14, "socket")
@@ -482,6 +494,8 @@ def banner():
     for i, word in enumerate(("network", "frames", "button")):
         left.button(Box(c.x + 10 + 98 * i, c.y + 188, 92, 24), word)
 
+    real = Image.open(ROOT / "docs/photos/stand.jpg").convert("RGB").crop((292, 92, 292 + 306, 92 + 180)).resize((204, 120), Image.LANCZOS)
+
     def draw(times=1, letters=(), crosses=(), trails=(), rings=(), arm=0.0):
         s = left.copy()
         w = s.window(332, 8, 500, 264, "flat.exe", "lamp", status=None)
@@ -496,7 +510,7 @@ def banner():
             dots(s, at(a), at(z), col, q)
         for name, r in rings:
             for q in (0, 14, 28):
-                ring(s, at(name), r - q, YELLOW)
+                ring(s, at(name), r - q, YELLOW, b)
         for a, z, q in letters:
             p0, p1 = at(a), at(z)
             letter(s, p0[0] + (p1[0] - p0[0]) * q, p0[1] + (p1[1] - p0[1]) * q)
@@ -505,6 +519,9 @@ def banner():
         if colour["hall lamp"] is None:
             x, y = at("hall lamp")
             tag(s, x, y - 34, "no power", False)
+        s.d.rectangle([b.r - 109, b.y + 5, b.r - 4, b.y + 84], fill=o.WHITE, outline=o.BLACK)
+        s.foto(Box(b.r - 107, b.y + 7, 102, 60), real)
+        s.text(b.r - 56, b.y + 69, "the lamp in class", "small", anchor="ma")
         film.add(s.gotowa(), times)
 
     def fade(name, to, n=3):
@@ -556,7 +573,7 @@ def frame():
     layer = [next(f.layer for f in fields if f.start <= i < f.start + f.size) for i in range(len(data))]
     size = {name: layer.count(name) for name in LAYER}
 
-    def draw(seconds, words, lit=(), rows=(), shown=99, opened=False, legend=False):
+    def draw(seconds, words, lit=(), rows=(), notes=(), shown=99, opened=False, legend=False):
         s = Ostry(840, 404, o.TEAL)
         c = s.window(6, 6, 828, 334, f"frame.hex, one click on its way to the hall lamp, {len(data)} bytes", "mail", status=["built by beelab after the public structure of the standards", "not recorded from the air, addresses and key are invented"])
         for i in range(min(shown, len(data))):
@@ -584,6 +601,7 @@ def frame():
                 x, y = b.x + 14 + 262 * (j % 3), b.y + 88 + 34 * (j // 3)
                 s.d.rectangle([x, y, x + 18, y + 18], fill=col, outline=o.BLACK)
                 s.text(x + 26, y + 1, f"{name}: {what}", "lead")
+        s.lines(b.x + 14, b.y + 14, notes, "lead", step=26)
         for j, f in enumerate(rows):
             y = b.y + 9 + 21 * j
             s.text(b.x + 12, y, f.name, "leadb")
@@ -605,9 +623,9 @@ def frame():
     draw(1.6, f"One click: {len(data)} bytes, {air:.1f} ms on the air.")
     draw(3.0, "This hop: from the button to the hall lamp, please confirm.", **pick("MAC", z=20))
     draw(3.0, "The whole way: from the button to the bridge.", **pick("NWK"))
-    draw(3.0, "The counter: nobody can send an old message again.", **pick("SEC", z=31))
+    draw(3.0, "The counter: an old message is refused.", **pick("SEC", z=31))
     secret = {"lit": set(range(31, 42))}
-    draw(2.4, "The rest is encrypted. Without the key it is noise.", **secret)
+    draw(3.0, "The rest is encrypted. Without the key it is noise.", notes=["11 bytes, encrypted with AES (CCM*), the key has 128 bits.", "All devices of one network share this key.", "So a lamp that passes the message on can read it too."], **secret)
     draw(3.0, "With the key: part 1 of the device, subject on/off.", opened=True, **pick("APS"))
     draw(3.0, "And here is the command: 02, toggle.", opened=True, **pick("ZCL"))
     draw(2.6, "The signature: a forged message is refused.", opened=True, **pick("SEC", a=40))

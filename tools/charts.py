@@ -58,7 +58,7 @@ def scenes():
     for row, ((t, device), (late, _)) in enumerate(zip(R["scenes"]["set"], R["scenes"]["late_30_s"], strict=True)):
         ax.barh(-row, t - start[device], left=start[device], height=.5, color=GOLD, edgecolor="black", linewidth=.8, label="on, as set" if row == 0 else None)
         ax.barh(-row, late - t, left=t, height=.5, color="#ffffff", edgecolor=RED, hatch="////", linewidth=.8, label="still on in class: more than 30 s longer" if row == 0 else None)
-        ax.text(late + 4, -row, f"off at {int(t) // 60}:{int(t) % 60:02d}, in class after {int(late) // 60}:{int(late) % 60:02d}", va="center", fontsize=9.5)
+        ax.text(late + 4, -row, f"set to {int(t) // 60}:{int(t) % 60:02d}, in class later than {int(late) // 60}:{int(late) % 60:02d}", va="center", fontsize=9.5)
     ax.set_yticks([0, -1, -2], names.values())
     ax.set_xticks(range(0, 301, 30), [f"{t // 60}:{t % 60:02d}" for t in range(0, 301, 30)])
     ax.set_xlim(0, 320)

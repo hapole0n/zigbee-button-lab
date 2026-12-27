@@ -1,4 +1,6 @@
-"""The photo of the stand in a window. The original stays private: python tools/photos.py STAND.jpg
+"""Pictures from class. The original photo stays private: python tools/photos.py STAND.jpg
+
+Without a name only the windows are drawn again, from docs/photos/stand.jpg and the screens in coursework/lab5.
 
 Labels with numbers, marks of companies and the telephone with the names of the devices are blurred, metadata is not copied.
 """
@@ -33,6 +35,25 @@ def stand(path) -> Image.Image:
     return blurred(blurred(im, SMALL, 7), [SCREEN], 9).crop((0, 0, 1140, 720))
 
 
+def screens(im: Image.Image, path):
+    """The lamp and three of our scenes."""
+    w, h = 194, 326
+    s = Ostry(840, h + 100, o.TEAL)
+    c = s.window(8, 8, 824, h + 84, "scenes.jpg, laboratory 5", "lamp", status=["screens of the telephone in Polish, Jeśli: if, To: then"])
+    rows = (("lamp", "Click:", "the lamp shines blue"), ("r05a_scena_1tap_on", "Click:", "channel 1 on"), ("r05c_scena_2tap_off_on", "Double click:", "all on, then all off"),
+            ("r06a_scena_1tap_off_1min", "Click:", "after 1 minute channel 1 off"))
+    for i, (name, one, two) in enumerate(rows):
+        b = Box(c.x + 6 + 203 * i, c.y + 4, w, h)
+        part = im.crop((252, 6, 252 + 255, 6 + round(255 * h / w))) if name == "lamp" else Image.open(ROOT / f"coursework/lab5/{name}.jpg").convert("RGB")
+        if name != "lamp":
+            part = part.crop((0, part.height - round(part.width * h / w), part.width, part.height))
+        s.rect(Box(b.x - 1, b.y - 1, b.w + 2, b.h + 2), o.BLACK)
+        s.foto(b, part.resize((2 * w, 2 * h), Image.LANCZOS))
+        s.text(b.x, b.b + 4, one, "uib")
+        s.text(b.x, b.b + 18, two, "ui")
+    Image.fromarray(s.gotowa()).save(path, quality=88)
+
+
 def window(im: Image.Image, path):
     k = 1.42
     w, h = 810, 512
@@ -54,4 +75,10 @@ def window(im: Image.Image, path):
 
 
 if __name__ == "__main__":
-    window(stand(sys.argv[1]), ROOT / "docs/assets/stand.jpg")
+    clean = ROOT / "docs/photos/stand.jpg"
+    if sys.argv[1:]:
+        clean.parent.mkdir(parents=True, exist_ok=True)
+        stand(sys.argv[1]).save(clean, quality=92)
+    photo = Image.open(clean).convert("RGB")
+    window(photo, ROOT / "docs/assets/stand.jpg")
+    screens(photo, ROOT / "docs/assets/screens.jpg")
