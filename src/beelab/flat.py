@@ -121,10 +121,10 @@ def example(wall: str = "concrete", kitchen: bool = True) -> Flat:
     """The flat of the films: the bedroom has a button, the bridge stands in the living room."""
     rooms = (Room("bedroom", 0, 0, 4, 4.2), Room("hall", 4, 0, 3, 4.2), Room("living room", 7, 0, 5, 4.2),
              Room("bathroom", 0, 4.2, 4, 3.4), Room("kitchen", 4, 4.2, 3.6, 3.4), Room("study", 7.6, 4.2, 4.4, 3.4))
-    nodes = [Node("bridge", "bridge", 10.9, 1.0, "living room"), Node("hall lamp", "lamp", 5.5, 1.9, "hall"),
-             Node("bedroom lamp", "lamp", 1.9, 1.7, "bedroom"), Node("button", "button", 3.4, 3.5, "bedroom")]
+    nodes = [Node("bridge", "bridge", 10.9, 0.35, "living room"), Node("hall lamp", "lamp", 5.5, 1.9, "hall"),
+             Node("bedroom lamp", "lamp", 1.9, 2.1, "bedroom"), Node("button", "button", 3.3, 0.15, "bedroom")]
     if kitchen:
-        nodes.append(Node("kitchen lamp", "lamp", 5.8, 5.7, "kitchen"))
+        nodes.append(Node("kitchen lamp", "lamp", 5.8, 5.9, "kitchen"))
     return Flat(rooms, tuple(nodes), wall)
 
 

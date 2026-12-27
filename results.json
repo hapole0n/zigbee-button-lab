@@ -149,6 +149,303 @@
    "kitchen lamp - button": -86.4
   }
  },
+ "ready": {
+  "flats": 1000,
+  "bridge_ms_assumed": 40.0,
+  "first_ms_median": 66.3,
+  "later_ms_median": 56.2,
+  "later_ms_p99": 61.8,
+  "rooms_mean": 7.0,
+  "lamps_mean": 5.0,
+  "area_m2": [
+   47,
+   85,
+   131
+  ]
+ },
+ "walls": {
+  "plasterboard": {
+   "none": {
+    "flats": 921,
+    "did_not_work_before": 0,
+    "at_once": 1.0,
+    "at_once_95": [
+     0.9958,
+     1.0
+    ],
+    "dead": 0.0,
+    "dead_95": [
+     0.0,
+     0.0042
+    ],
+    "dead_although_there_is_a_way": 0,
+    "dead_flats": 0,
+    "ms_median": 56,
+    "ms_p90": 58,
+    "healed_ms_median": null,
+    "healed_ms_p10": null,
+    "healed_ms_p90": null,
+    "presses_median_healed": null,
+    "child_of_the_bridge": 79
+   },
+   "other": {
+    "flats": 899,
+    "did_not_work_before": 0,
+    "at_once": 1.0,
+    "at_once_95": [
+     0.9957,
+     1.0
+    ],
+    "dead": 0.0,
+    "dead_95": [
+     0.0,
+     0.0043
+    ],
+    "dead_although_there_is_a_way": 0,
+    "dead_flats": 0,
+    "ms_median": 56,
+    "ms_p90": 58,
+    "healed_ms_median": null,
+    "healed_ms_p10": null,
+    "healed_ms_p90": null,
+    "presses_median_healed": null,
+    "child_of_the_bridge": 79
+   },
+   "parent": {
+    "flats": 921,
+    "did_not_work_before": 0,
+    "at_once": 0.0,
+    "at_once_95": [
+     0.0,
+     0.0042
+    ],
+    "dead": 0.0,
+    "dead_95": [
+     0.0,
+     0.0042
+    ],
+    "dead_although_there_is_a_way": 0,
+    "dead_flats": 0,
+    "ms_median": 4723,
+    "ms_p90": 4731,
+    "healed_ms_median": 4723,
+    "healed_ms_p10": 4716,
+    "healed_ms_p90": 4731,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 79
+   }
+  },
+  "brick": {
+   "none": {
+    "flats": 938,
+    "did_not_work_before": 0,
+    "at_once": 1.0,
+    "at_once_95": [
+     0.9959,
+     1.0
+    ],
+    "dead": 0.0,
+    "dead_95": [
+     0.0,
+     0.0041
+    ],
+    "dead_although_there_is_a_way": 0,
+    "dead_flats": 0,
+    "ms_median": 56,
+    "ms_p90": 58,
+    "healed_ms_median": null,
+    "healed_ms_p10": null,
+    "healed_ms_p90": null,
+    "presses_median_healed": null,
+    "child_of_the_bridge": 62
+   },
+   "other": {
+    "flats": 917,
+    "did_not_work_before": 0,
+    "at_once": 1.0,
+    "at_once_95": [
+     0.9958,
+     1.0
+    ],
+    "dead": 0.0,
+    "dead_95": [
+     0.0,
+     0.0042
+    ],
+    "dead_although_there_is_a_way": 0,
+    "dead_flats": 0,
+    "ms_median": 56,
+    "ms_p90": 58,
+    "healed_ms_median": null,
+    "healed_ms_p10": null,
+    "healed_ms_p90": null,
+    "presses_median_healed": null,
+    "child_of_the_bridge": 62
+   },
+   "parent": {
+    "flats": 938,
+    "did_not_work_before": 0,
+    "at_once": 0.0,
+    "at_once_95": [
+     0.0,
+     0.0041
+    ],
+    "dead": 0.0,
+    "dead_95": [
+     0.0,
+     0.0041
+    ],
+    "dead_although_there_is_a_way": 0,
+    "dead_flats": 0,
+    "ms_median": 4724,
+    "ms_p90": 4731,
+    "healed_ms_median": 4724,
+    "healed_ms_p10": 4716,
+    "healed_ms_p90": 4731,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 62
+   }
+  },
+  "concrete": {
+   "none": {
+    "flats": 945,
+    "did_not_work_before": 8,
+    "at_once": 1.0,
+    "at_once_95": [
+     0.996,
+     1.0
+    ],
+    "dead": 0.0,
+    "dead_95": [
+     0.0,
+     0.004
+    ],
+    "dead_although_there_is_a_way": 0,
+    "dead_flats": 0,
+    "ms_median": 57,
+    "ms_p90": 62,
+    "healed_ms_median": null,
+    "healed_ms_p10": null,
+    "healed_ms_p90": null,
+    "presses_median_healed": null,
+    "child_of_the_bridge": 47
+   },
+   "other": {
+    "flats": 926,
+    "did_not_work_before": 6,
+    "at_once": 0.9827,
+    "at_once_95": [
+     0.9721,
+     0.9893
+    ],
+    "dead": 0.0162,
+    "dead_95": [
+     0.0098,
+     0.0266
+    ],
+    "dead_although_there_is_a_way": 5,
+    "dead_flats": 15,
+    "ms_median": 57,
+    "ms_p90": 68,
+    "healed_ms_median": 8606,
+    "healed_ms_p10": 8606,
+    "healed_ms_p90": 8606,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 47
+   },
+   "parent": {
+    "flats": 945,
+    "did_not_work_before": 8,
+    "at_once": 0.0,
+    "at_once_95": [
+     0.0,
+     0.004
+    ],
+    "dead": 0.0127,
+    "dead_95": [
+     0.0073,
+     0.0221
+    ],
+    "dead_although_there_is_a_way": 2,
+    "dead_flats": 12,
+    "ms_median": 4725,
+    "ms_p90": 4791,
+    "healed_ms_median": 4725,
+    "healed_ms_p10": 4716,
+    "healed_ms_p90": 4791,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 47
+   }
+  }
+ },
+ "button": {
+  "people_are": "assumed, not measured",
+  "per_window": [
+   {
+    "window_ms": 100.0,
+    "double_wrong": 0.8462,
+    "two_clicks_wrong": 0.0,
+    "long_wrong": 0.00785,
+    "click_delay_ms": 210.4754
+   },
+   {
+    "window_ms": 150.0,
+    "double_wrong": 0.50065,
+    "two_clicks_wrong": 5e-05,
+    "long_wrong": 0.00785,
+    "click_delay_ms": 260.4754
+   },
+   {
+    "window_ms": 200.0,
+    "double_wrong": 0.2337,
+    "two_clicks_wrong": 0.0002,
+    "long_wrong": 0.00785,
+    "click_delay_ms": 310.4754
+   },
+   {
+    "window_ms": 250.0,
+    "double_wrong": 0.10025,
+    "two_clicks_wrong": 0.0016,
+    "long_wrong": 0.00785,
+    "click_delay_ms": 360.4754
+   },
+   {
+    "window_ms": 300.0,
+    "double_wrong": 0.0408,
+    "two_clicks_wrong": 0.00655,
+    "long_wrong": 0.00785,
+    "click_delay_ms": 410.4754
+   },
+   {
+    "window_ms": 350.0,
+    "double_wrong": 0.0161,
+    "two_clicks_wrong": 0.0178,
+    "long_wrong": 0.00785,
+    "click_delay_ms": 460.4754
+   },
+   {
+    "window_ms": 400.0,
+    "double_wrong": 0.00685,
+    "two_clicks_wrong": 0.03615,
+    "long_wrong": 0.00785,
+    "click_delay_ms": 510.4754
+   },
+   {
+    "window_ms": 500.0,
+    "double_wrong": 0.001,
+    "two_clicks_wrong": 0.09575,
+    "long_wrong": 0.00785,
+    "click_delay_ms": 610.4754
+   },
+   {
+    "window_ms": 600.0,
+    "double_wrong": 0.0001,
+    "two_clicks_wrong": 0.18205,
+    "long_wrong": 0.00785,
+    "click_delay_ms": 710.4754
+   }
+  ]
+ },
  "scenes": {
   "set": [
    [
@@ -184,6 +481,169 @@
     10
    ],
    "delayed_scenes_late_by_more_than_s": 30
+  }
+ },
+ "helps brick": {
+  "looks after 1 press": {
+   "flats": 938,
+   "did_not_work_before": 0,
+   "at_once": 0.0,
+   "at_once_95": [
+    0.0,
+    0.0041
+   ],
+   "dead": 0.0,
+   "dead_95": [
+    0.0,
+    0.0041
+   ],
+   "dead_although_there_is_a_way": 0,
+   "dead_flats": 0,
+   "ms_median": 723,
+   "ms_p90": 731,
+   "healed_ms_median": 723,
+   "healed_ms_p10": 716,
+   "healed_ms_p90": 731,
+   "presses_median_healed": 1,
+   "child_of_the_bridge": 62
+  },
+  "looks after 3 presses": {
+   "flats": 938,
+   "did_not_work_before": 0,
+   "at_once": 0.0,
+   "at_once_95": [
+    0.0,
+    0.0041
+   ],
+   "dead": 0.0,
+   "dead_95": [
+    0.0,
+    0.0041
+   ],
+   "dead_although_there_is_a_way": 0,
+   "dead_flats": 0,
+   "ms_median": 4724,
+   "ms_p90": 4731,
+   "healed_ms_median": 4724,
+   "healed_ms_p10": 4716,
+   "healed_ms_p90": 4731,
+   "presses_median_healed": 3,
+   "child_of_the_bridge": 62
+  },
+  "never looks": {
+   "flats": 938,
+   "did_not_work_before": 0,
+   "at_once": 0.0,
+   "at_once_95": [
+    0.0,
+    0.0041
+   ],
+   "dead": 1.0,
+   "dead_95": [
+    0.9959,
+    1.0
+   ],
+   "dead_although_there_is_a_way": 938,
+   "dead_flats": 938,
+   "ms_median": null,
+   "ms_p90": null,
+   "healed_ms_median": null,
+   "healed_ms_p10": null,
+   "healed_ms_p90": null,
+   "presses_median_healed": null,
+   "child_of_the_bridge": 62
+  },
+  "never looks, paired through a socket": {
+   "flats": 938,
+   "did_not_work_before": 0,
+   "at_once": 1.0,
+   "at_once_95": [
+    0.9959,
+    1.0
+   ],
+   "dead": 0.0,
+   "dead_95": [
+    0.0,
+    0.0041
+   ],
+   "dead_although_there_is_a_way": 0,
+   "dead_flats": 0,
+   "ms_median": 56,
+   "ms_p90": 58,
+   "healed_ms_median": null,
+   "healed_ms_p10": null,
+   "healed_ms_p90": null,
+   "presses_median_healed": null,
+   "child_of_the_bridge": 62
+  },
+  "socket bought later": {
+   "flats": 938,
+   "did_not_work_before": 0,
+   "at_once": 0.0,
+   "at_once_95": [
+    0.0,
+    0.0041
+   ],
+   "dead": 0.0,
+   "dead_95": [
+    0.0,
+    0.0041
+   ],
+   "dead_although_there_is_a_way": 0,
+   "dead_flats": 0,
+   "ms_median": 4726,
+   "ms_p90": 4734,
+   "healed_ms_median": 4726,
+   "healed_ms_p10": 4720,
+   "healed_ms_p90": 4734,
+   "presses_median_healed": 3,
+   "child_of_the_bridge": 62
+  },
+  "speaks to the lamp directly": {
+   "flats": 938,
+   "did_not_work_before": 0,
+   "at_once": 0.0,
+   "at_once_95": [
+    0.0,
+    0.0041
+   ],
+   "dead": 0.0,
+   "dead_95": [
+    0.0,
+    0.0041
+   ],
+   "dead_although_there_is_a_way": 0,
+   "dead_flats": 0,
+   "ms_median": 4681,
+   "ms_p90": 4688,
+   "healed_ms_median": 4681,
+   "healed_ms_p10": 4672,
+   "healed_ms_p90": 4688,
+   "presses_median_healed": 3,
+   "child_of_the_bridge": 62
+  },
+  "asks the bridge for an answer": {
+   "flats": 938,
+   "did_not_work_before": 0,
+   "at_once": 0.0,
+   "at_once_95": [
+    0.0,
+    0.0041
+   ],
+   "dead": 0.0,
+   "dead_95": [
+    0.0,
+    0.0041
+   ],
+   "dead_although_there_is_a_way": 0,
+   "dead_flats": 0,
+   "ms_median": 4723,
+   "ms_p90": 4731,
+   "healed_ms_median": 4723,
+   "healed_ms_p10": 4715,
+   "healed_ms_p90": 4731,
+   "presses_median_healed": 3,
+   "child_of_the_bridge": 62
   }
  }
 }
