@@ -378,6 +378,1079 @@
    }
   }
  },
+ "lamps": {
+  "brick flat": {
+   "2": {
+    "looks after 3 presses": {
+     "flats": 760,
+     "did_not_work_before": 4,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.005
+     ],
+     "dead": 0.0118,
+     "dead_95": [
+      0.0062,
+      0.0224
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 9,
+     "ms_median": 4719,
+     "ms_p90": 4726,
+     "healed_ms_median": 4719,
+     "healed_ms_p10": 4713,
+     "healed_ms_p90": 4726,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 236
+    },
+    "socket bought later": {
+     "flats": 763,
+     "did_not_work_before": 1,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.005
+     ],
+     "dead": 0.0039,
+     "dead_95": [
+      0.0013,
+      0.0115
+     ],
+     "dead_although_there_is_a_way": 3,
+     "dead_flats": 3,
+     "ms_median": 4726,
+     "ms_p90": 4733,
+     "healed_ms_median": 4726,
+     "healed_ms_p10": 4719,
+     "healed_ms_p90": 4733,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 236
+    },
+    "asks the bridge for an answer": {
+     "flats": 761,
+     "did_not_work_before": 3,
+     "at_once": 0.0026,
+     "at_once_95": [
+      0.0007,
+      0.0095
+     ],
+     "dead": 0.0105,
+     "dead_95": [
+      0.0053,
+      0.0206
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 8,
+     "ms_median": 4719,
+     "ms_p90": 4727,
+     "healed_ms_median": 4719,
+     "healed_ms_p10": 4713,
+     "healed_ms_p90": 4727,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 236
+    }
+   },
+   "3": {
+    "looks after 3 presses": {
+     "flats": 869,
+     "did_not_work_before": 1,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0044
+     ],
+     "dead": 0.0023,
+     "dead_95": [
+      0.0006,
+      0.0084
+     ],
+     "dead_although_there_is_a_way": 1,
+     "dead_flats": 2,
+     "ms_median": 4721,
+     "ms_p90": 4730,
+     "healed_ms_median": 4721,
+     "healed_ms_p10": 4714,
+     "healed_ms_p90": 4730,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 130
+    },
+    "socket bought later": {
+     "flats": 870,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0044
+     ],
+     "dead": 0.0,
+     "dead_95": [
+      0.0,
+      0.0044
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 0,
+     "ms_median": 4726,
+     "ms_p90": 4734,
+     "healed_ms_median": 4726,
+     "healed_ms_p10": 4719,
+     "healed_ms_p90": 4734,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 130
+    },
+    "asks the bridge for an answer": {
+     "flats": 870,
+     "did_not_work_before": 0,
+     "at_once": 0.0011,
+     "at_once_95": [
+      0.0002,
+      0.0065
+     ],
+     "dead": 0.0011,
+     "dead_95": [
+      0.0002,
+      0.0065
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 1,
+     "ms_median": 4722,
+     "ms_p90": 4731,
+     "healed_ms_median": 4722,
+     "healed_ms_p10": 4713,
+     "healed_ms_p90": 4731,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 130
+    }
+   },
+   "4": {
+    "looks after 3 presses": {
+     "flats": 913,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0042
+     ],
+     "dead": 0.0,
+     "dead_95": [
+      0.0,
+      0.0042
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 0,
+     "ms_median": 4723,
+     "ms_p90": 4732,
+     "healed_ms_median": 4723,
+     "healed_ms_p10": 4715,
+     "healed_ms_p90": 4732,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 87
+    },
+    "socket bought later": {
+     "flats": 913,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0042
+     ],
+     "dead": 0.0,
+     "dead_95": [
+      0.0,
+      0.0042
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 0,
+     "ms_median": 4727,
+     "ms_p90": 4734,
+     "healed_ms_median": 4727,
+     "healed_ms_p10": 4720,
+     "healed_ms_p90": 4734,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 87
+    },
+    "asks the bridge for an answer": {
+     "flats": 913,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0042
+     ],
+     "dead": 0.0,
+     "dead_95": [
+      0.0,
+      0.0042
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 0,
+     "ms_median": 4723,
+     "ms_p90": 4732,
+     "healed_ms_median": 4723,
+     "healed_ms_p10": 4715,
+     "healed_ms_p90": 4732,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 87
+    }
+   },
+   "5": {
+    "looks after 3 presses": {
+     "flats": 954,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.004
+     ],
+     "dead": 0.0,
+     "dead_95": [
+      0.0,
+      0.004
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 0,
+     "ms_median": 4724,
+     "ms_p90": 4732,
+     "healed_ms_median": 4724,
+     "healed_ms_p10": 4716,
+     "healed_ms_p90": 4732,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 46
+    },
+    "socket bought later": {
+     "flats": 954,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.004
+     ],
+     "dead": 0.0,
+     "dead_95": [
+      0.0,
+      0.004
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 0,
+     "ms_median": 4726,
+     "ms_p90": 4734,
+     "healed_ms_median": 4726,
+     "healed_ms_p10": 4719,
+     "healed_ms_p90": 4734,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 46
+    },
+    "asks the bridge for an answer": {
+     "flats": 954,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.004
+     ],
+     "dead": 0.0,
+     "dead_95": [
+      0.0,
+      0.004
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 0,
+     "ms_median": 4724,
+     "ms_p90": 4732,
+     "healed_ms_median": 4724,
+     "healed_ms_p10": 4716,
+     "healed_ms_p90": 4732,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 46
+    }
+   },
+   "6": {
+    "looks after 3 presses": {
+     "flats": 971,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0039
+     ],
+     "dead": 0.0,
+     "dead_95": [
+      0.0,
+      0.0039
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 0,
+     "ms_median": 4724,
+     "ms_p90": 4732,
+     "healed_ms_median": 4724,
+     "healed_ms_p10": 4716,
+     "healed_ms_p90": 4732,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 29
+    },
+    "socket bought later": {
+     "flats": 971,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0039
+     ],
+     "dead": 0.0,
+     "dead_95": [
+      0.0,
+      0.0039
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 0,
+     "ms_median": 4726,
+     "ms_p90": 4733,
+     "healed_ms_median": 4726,
+     "healed_ms_p10": 4720,
+     "healed_ms_p90": 4733,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 29
+    },
+    "asks the bridge for an answer": {
+     "flats": 971,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0039
+     ],
+     "dead": 0.0,
+     "dead_95": [
+      0.0,
+      0.0039
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 0,
+     "ms_median": 4725,
+     "ms_p90": 4733,
+     "healed_ms_median": 4725,
+     "healed_ms_p10": 4717,
+     "healed_ms_p90": 4733,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 29
+    }
+   }
+  },
+  "concrete flat": {
+   "2": {
+    "looks after 3 presses": {
+     "flats": 630,
+     "did_not_work_before": 133,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0061
+     ],
+     "dead": 0.1937,
+     "dead_95": [
+      0.1647,
+      0.2263
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 122,
+     "ms_median": 4719,
+     "ms_p90": 4727,
+     "healed_ms_median": 4719,
+     "healed_ms_p10": 4712,
+     "healed_ms_p90": 4727,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 237
+    },
+    "socket bought later": {
+     "flats": 694,
+     "did_not_work_before": 69,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0055
+     ],
+     "dead": 0.1225,
+     "dead_95": [
+      0.1001,
+      0.149
+     ],
+     "dead_although_there_is_a_way": 21,
+     "dead_flats": 85,
+     "ms_median": 4727,
+     "ms_p90": 4811,
+     "healed_ms_median": 4727,
+     "healed_ms_p10": 4719,
+     "healed_ms_p90": 4811,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 237
+    },
+    "asks the bridge for an answer": {
+     "flats": 663,
+     "did_not_work_before": 100,
+     "at_once": 0.0528,
+     "at_once_95": [
+      0.0382,
+      0.0725
+     ],
+     "dead": 0.1825,
+     "dead_95": [
+      0.155,
+      0.2137
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 121,
+     "ms_median": 4718,
+     "ms_p90": 4726,
+     "healed_ms_median": 4719,
+     "healed_ms_p10": 4712,
+     "healed_ms_p90": 4727,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 237
+    }
+   },
+   "3": {
+    "looks after 3 presses": {
+     "flats": 822,
+     "did_not_work_before": 59,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0047
+     ],
+     "dead": 0.0912,
+     "dead_95": [
+      0.0734,
+      0.1129
+     ],
+     "dead_although_there_is_a_way": 13,
+     "dead_flats": 75,
+     "ms_median": 4722,
+     "ms_p90": 4734,
+     "healed_ms_median": 4722,
+     "healed_ms_p10": 4714,
+     "healed_ms_p90": 4734,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 119
+    },
+    "socket bought later": {
+     "flats": 859,
+     "did_not_work_before": 22,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0045
+     ],
+     "dead": 0.0477,
+     "dead_95": [
+      0.0354,
+      0.0641
+     ],
+     "dead_although_there_is_a_way": 11,
+     "dead_flats": 41,
+     "ms_median": 4728,
+     "ms_p90": 4809,
+     "healed_ms_median": 4728,
+     "healed_ms_p10": 4720,
+     "healed_ms_p90": 4809,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 119
+    },
+    "asks the bridge for an answer": {
+     "flats": 843,
+     "did_not_work_before": 38,
+     "at_once": 0.0273,
+     "at_once_95": [
+      0.0182,
+      0.0406
+     ],
+     "dead": 0.0735,
+     "dead_95": [
+      0.0578,
+      0.0932
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 62,
+     "ms_median": 4721,
+     "ms_p90": 4734,
+     "healed_ms_median": 4722,
+     "healed_ms_p10": 4713,
+     "healed_ms_p90": 4735,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 119
+    }
+   },
+   "4": {
+    "looks after 3 presses": {
+     "flats": 903,
+     "did_not_work_before": 16,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0042
+     ],
+     "dead": 0.0399,
+     "dead_95": [
+      0.0289,
+      0.0547
+     ],
+     "dead_although_there_is_a_way": 9,
+     "dead_flats": 36,
+     "ms_median": 4724,
+     "ms_p90": 4774,
+     "healed_ms_median": 4724,
+     "healed_ms_p10": 4715,
+     "healed_ms_p90": 4774,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 81
+    },
+    "socket bought later": {
+     "flats": 914,
+     "did_not_work_before": 5,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0042
+     ],
+     "dead": 0.012,
+     "dead_95": [
+      0.0067,
+      0.0214
+     ],
+     "dead_although_there_is_a_way": 2,
+     "dead_flats": 11,
+     "ms_median": 4729,
+     "ms_p90": 4810,
+     "healed_ms_median": 4729,
+     "healed_ms_p10": 4720,
+     "healed_ms_p90": 4810,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 81
+    },
+    "asks the bridge for an answer": {
+     "flats": 909,
+     "did_not_work_before": 10,
+     "at_once": 0.0077,
+     "at_once_95": [
+      0.0037,
+      0.0158
+     ],
+     "dead": 0.0297,
+     "dead_95": [
+      0.0205,
+      0.0429
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 27,
+     "ms_median": 4724,
+     "ms_p90": 4791,
+     "healed_ms_median": 4724,
+     "healed_ms_p10": 4715,
+     "healed_ms_p90": 4791,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 81
+    }
+   },
+   "5": {
+    "looks after 3 presses": {
+     "flats": 960,
+     "did_not_work_before": 3,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.004
+     ],
+     "dead": 0.0177,
+     "dead_95": [
+      0.0111,
+      0.0282
+     ],
+     "dead_although_there_is_a_way": 10,
+     "dead_flats": 17,
+     "ms_median": 4725,
+     "ms_p90": 4777,
+     "healed_ms_median": 4725,
+     "healed_ms_p10": 4716,
+     "healed_ms_p90": 4777,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 37
+    },
+    "socket bought later": {
+     "flats": 963,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.004
+     ],
+     "dead": 0.0042,
+     "dead_95": [
+      0.0016,
+      0.0106
+     ],
+     "dead_although_there_is_a_way": 2,
+     "dead_flats": 4,
+     "ms_median": 4729,
+     "ms_p90": 4799,
+     "healed_ms_median": 4729,
+     "healed_ms_p10": 4720,
+     "healed_ms_p90": 4799,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 37
+    },
+    "asks the bridge for an answer": {
+     "flats": 962,
+     "did_not_work_before": 1,
+     "at_once": 0.0021,
+     "at_once_95": [
+      0.0006,
+      0.0075
+     ],
+     "dead": 0.0073,
+     "dead_95": [
+      0.0035,
+      0.0149
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 7,
+     "ms_median": 4725,
+     "ms_p90": 4790,
+     "healed_ms_median": 4725,
+     "healed_ms_p10": 4716,
+     "healed_ms_p90": 4791,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 37
+    }
+   },
+   "6": {
+    "looks after 3 presses": {
+     "flats": 984,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0039
+     ],
+     "dead": 0.0081,
+     "dead_95": [
+      0.0041,
+      0.016
+     ],
+     "dead_although_there_is_a_way": 1,
+     "dead_flats": 8,
+     "ms_median": 4726,
+     "ms_p90": 4799,
+     "healed_ms_median": 4726,
+     "healed_ms_p10": 4717,
+     "healed_ms_p90": 4799,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 16
+    },
+    "socket bought later": {
+     "flats": 984,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0039
+     ],
+     "dead": 0.001,
+     "dead_95": [
+      0.0002,
+      0.0057
+     ],
+     "dead_although_there_is_a_way": 1,
+     "dead_flats": 1,
+     "ms_median": 4729,
+     "ms_p90": 4784,
+     "healed_ms_median": 4729,
+     "healed_ms_p10": 4721,
+     "healed_ms_p90": 4784,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 16
+    },
+    "asks the bridge for an answer": {
+     "flats": 984,
+     "did_not_work_before": 0,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0039
+     ],
+     "dead": 0.0071,
+     "dead_95": [
+      0.0035,
+      0.0146
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 7,
+     "ms_median": 4726,
+     "ms_p90": 4799,
+     "healed_ms_median": 4726,
+     "healed_ms_p10": 4717,
+     "healed_ms_p90": 4799,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 16
+    }
+   }
+  },
+  "brick house": {
+   "2": {
+    "looks after 3 presses": {
+     "flats": 567,
+     "did_not_work_before": 135,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0067
+     ],
+     "dead": 0.224,
+     "dead_95": [
+      0.1916,
+      0.2601
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 127,
+     "ms_median": 4719,
+     "ms_p90": 4726,
+     "healed_ms_median": 4719,
+     "healed_ms_p10": 4713,
+     "healed_ms_p90": 4726,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 298
+    },
+    "socket bought later": {
+     "flats": 633,
+     "did_not_work_before": 69,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.006
+     ],
+     "dead": 0.1564,
+     "dead_95": [
+      0.1302,
+      0.1868
+     ],
+     "dead_although_there_is_a_way": 24,
+     "dead_flats": 99,
+     "ms_median": 4727,
+     "ms_p90": 4817,
+     "healed_ms_median": 4727,
+     "healed_ms_p10": 4719,
+     "healed_ms_p90": 4817,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 298
+    },
+    "asks the bridge for an answer": {
+     "flats": 593,
+     "did_not_work_before": 109,
+     "at_once": 0.0506,
+     "at_once_95": [
+      0.0357,
+      0.0713
+     ],
+     "dead": 0.2142,
+     "dead_95": [
+      0.183,
+      0.249
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 127,
+     "ms_median": 4718,
+     "ms_p90": 4726,
+     "healed_ms_median": 4719,
+     "healed_ms_p10": 4713,
+     "healed_ms_p90": 4726,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 298
+    }
+   },
+   "3": {
+    "looks after 3 presses": {
+     "flats": 736,
+     "did_not_work_before": 64,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0052
+     ],
+     "dead": 0.1562,
+     "dead_95": [
+      0.1318,
+      0.1843
+     ],
+     "dead_although_there_is_a_way": 7,
+     "dead_flats": 115,
+     "ms_median": 4721,
+     "ms_p90": 4735,
+     "healed_ms_median": 4721,
+     "healed_ms_p10": 4714,
+     "healed_ms_p90": 4735,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 200
+    },
+    "socket bought later": {
+     "flats": 772,
+     "did_not_work_before": 28,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.005
+     ],
+     "dead": 0.0777,
+     "dead_95": [
+      0.0609,
+      0.0988
+     ],
+     "dead_although_there_is_a_way": 17,
+     "dead_flats": 60,
+     "ms_median": 4729,
+     "ms_p90": 4824,
+     "healed_ms_median": 4729,
+     "healed_ms_p10": 4720,
+     "healed_ms_p90": 4824,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 200
+    },
+    "asks the bridge for an answer": {
+     "flats": 752,
+     "did_not_work_before": 48,
+     "at_once": 0.0239,
+     "at_once_95": [
+      0.0152,
+      0.0375
+     ],
+     "dead": 0.1423,
+     "dead_95": [
+      0.1191,
+      0.1691
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 107,
+     "ms_median": 4722,
+     "ms_p90": 4735,
+     "healed_ms_median": 4722,
+     "healed_ms_p10": 4714,
+     "healed_ms_p90": 4738,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 200
+    }
+   },
+   "4": {
+    "looks after 3 presses": {
+     "flats": 828,
+     "did_not_work_before": 28,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0046
+     ],
+     "dead": 0.0725,
+     "dead_95": [
+      0.0567,
+      0.0922
+     ],
+     "dead_although_there_is_a_way": 6,
+     "dead_flats": 60,
+     "ms_median": 4724,
+     "ms_p90": 4767,
+     "healed_ms_median": 4724,
+     "healed_ms_p10": 4715,
+     "healed_ms_p90": 4767,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 144
+    },
+    "socket bought later": {
+     "flats": 842,
+     "did_not_work_before": 14,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0045
+     ],
+     "dead": 0.0368,
+     "dead_95": [
+      0.0261,
+      0.0518
+     ],
+     "dead_although_there_is_a_way": 10,
+     "dead_flats": 31,
+     "ms_median": 4729,
+     "ms_p90": 4810,
+     "healed_ms_median": 4729,
+     "healed_ms_p10": 4720,
+     "healed_ms_p90": 4810,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 144
+    },
+    "asks the bridge for an answer": {
+     "flats": 837,
+     "did_not_work_before": 19,
+     "at_once": 0.0108,
+     "at_once_95": [
+      0.0057,
+      0.0203
+     ],
+     "dead": 0.0657,
+     "dead_95": [
+      0.0508,
+      0.0846
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 55,
+     "ms_median": 4724,
+     "ms_p90": 4755,
+     "healed_ms_median": 4724,
+     "healed_ms_p10": 4715,
+     "healed_ms_p90": 4760,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 144
+    }
+   },
+   "5": {
+    "looks after 3 presses": {
+     "flats": 884,
+     "did_not_work_before": 12,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0043
+     ],
+     "dead": 0.0396,
+     "dead_95": [
+      0.0286,
+      0.0546
+     ],
+     "dead_although_there_is_a_way": 8,
+     "dead_flats": 35,
+     "ms_median": 4725,
+     "ms_p90": 4775,
+     "healed_ms_median": 4725,
+     "healed_ms_p10": 4716,
+     "healed_ms_p90": 4775,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 104
+    },
+    "socket bought later": {
+     "flats": 889,
+     "did_not_work_before": 7,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0043
+     ],
+     "dead": 0.0101,
+     "dead_95": [
+      0.0053,
+      0.0191
+     ],
+     "dead_although_there_is_a_way": 2,
+     "dead_flats": 9,
+     "ms_median": 4729,
+     "ms_p90": 4809,
+     "healed_ms_median": 4729,
+     "healed_ms_p10": 4720,
+     "healed_ms_p90": 4809,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 104
+    },
+    "asks the bridge for an answer": {
+     "flats": 886,
+     "did_not_work_before": 10,
+     "at_once": 0.0034,
+     "at_once_95": [
+      0.0012,
+      0.0099
+     ],
+     "dead": 0.0293,
+     "dead_95": [
+      0.0201,
+      0.0427
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 26,
+     "ms_median": 4725,
+     "ms_p90": 4785,
+     "healed_ms_median": 4725,
+     "healed_ms_p10": 4715,
+     "healed_ms_p90": 4785,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 104
+    }
+   },
+   "6": {
+    "looks after 3 presses": {
+     "flats": 913,
+     "did_not_work_before": 1,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0042
+     ],
+     "dead": 0.0208,
+     "dead_95": [
+      0.0134,
+      0.0323
+     ],
+     "dead_although_there_is_a_way": 8,
+     "dead_flats": 19,
+     "ms_median": 4726,
+     "ms_p90": 4778,
+     "healed_ms_median": 4726,
+     "healed_ms_p10": 4717,
+     "healed_ms_p90": 4778,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 86
+    },
+    "socket bought later": {
+     "flats": 913,
+     "did_not_work_before": 1,
+     "at_once": 0.0,
+     "at_once_95": [
+      0.0,
+      0.0042
+     ],
+     "dead": 0.0077,
+     "dead_95": [
+      0.0037,
+      0.0157
+     ],
+     "dead_although_there_is_a_way": 3,
+     "dead_flats": 7,
+     "ms_median": 4729,
+     "ms_p90": 4799,
+     "healed_ms_median": 4729,
+     "healed_ms_p10": 4721,
+     "healed_ms_p90": 4799,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 86
+    },
+    "asks the bridge for an answer": {
+     "flats": 912,
+     "did_not_work_before": 2,
+     "at_once": 0.0011,
+     "at_once_95": [
+      0.0002,
+      0.0062
+     ],
+     "dead": 0.011,
+     "dead_95": [
+      0.006,
+      0.0201
+     ],
+     "dead_although_there_is_a_way": 0,
+     "dead_flats": 10,
+     "ms_median": 4726,
+     "ms_p90": 4791,
+     "healed_ms_median": 4726,
+     "healed_ms_p10": 4718,
+     "healed_ms_p90": 4791,
+     "presses_median_healed": 3,
+     "child_of_the_bridge": 86
+    }
+   }
+  }
+ },
  "button": {
   "people_are": "assumed, not measured",
   "per_window": [
@@ -644,6 +1717,169 @@
    "healed_ms_p90": 4731,
    "presses_median_healed": 3,
    "child_of_the_bridge": 62
+  }
+ },
+ "helps concrete": {
+  "looks after 1 press": {
+   "flats": 945,
+   "did_not_work_before": 8,
+   "at_once": 0.0,
+   "at_once_95": [
+    0.0,
+    0.004
+   ],
+   "dead": 0.0127,
+   "dead_95": [
+    0.0073,
+    0.0221
+   ],
+   "dead_although_there_is_a_way": 2,
+   "dead_flats": 12,
+   "ms_median": 725,
+   "ms_p90": 788,
+   "healed_ms_median": 725,
+   "healed_ms_p10": 716,
+   "healed_ms_p90": 788,
+   "presses_median_healed": 1,
+   "child_of_the_bridge": 47
+  },
+  "looks after 3 presses": {
+   "flats": 945,
+   "did_not_work_before": 8,
+   "at_once": 0.0,
+   "at_once_95": [
+    0.0,
+    0.004
+   ],
+   "dead": 0.0127,
+   "dead_95": [
+    0.0073,
+    0.0221
+   ],
+   "dead_although_there_is_a_way": 2,
+   "dead_flats": 12,
+   "ms_median": 4725,
+   "ms_p90": 4791,
+   "healed_ms_median": 4725,
+   "healed_ms_p10": 4716,
+   "healed_ms_p90": 4791,
+   "presses_median_healed": 3,
+   "child_of_the_bridge": 47
+  },
+  "never looks": {
+   "flats": 945,
+   "did_not_work_before": 8,
+   "at_once": 0.0,
+   "at_once_95": [
+    0.0,
+    0.004
+   ],
+   "dead": 1.0,
+   "dead_95": [
+    0.996,
+    1.0
+   ],
+   "dead_although_there_is_a_way": 933,
+   "dead_flats": 945,
+   "ms_median": null,
+   "ms_p90": null,
+   "healed_ms_median": null,
+   "healed_ms_p10": null,
+   "healed_ms_p90": null,
+   "presses_median_healed": null,
+   "child_of_the_bridge": 47
+  },
+  "never looks, paired through a socket": {
+   "flats": 950,
+   "did_not_work_before": 3,
+   "at_once": 0.9937,
+   "at_once_95": [
+    0.9863,
+    0.9971
+   ],
+   "dead": 0.0063,
+   "dead_95": [
+    0.0029,
+    0.0137
+   ],
+   "dead_although_there_is_a_way": 2,
+   "dead_flats": 6,
+   "ms_median": 57,
+   "ms_p90": 66,
+   "healed_ms_median": null,
+   "healed_ms_p10": null,
+   "healed_ms_p90": null,
+   "presses_median_healed": null,
+   "child_of_the_bridge": 47
+  },
+  "socket bought later": {
+   "flats": 950,
+   "did_not_work_before": 3,
+   "at_once": 0.0,
+   "at_once_95": [
+    0.0,
+    0.004
+   ],
+   "dead": 0.0063,
+   "dead_95": [
+    0.0029,
+    0.0137
+   ],
+   "dead_although_there_is_a_way": 2,
+   "dead_flats": 6,
+   "ms_median": 4729,
+   "ms_p90": 4796,
+   "healed_ms_median": 4729,
+   "healed_ms_p10": 4721,
+   "healed_ms_p90": 4796,
+   "presses_median_healed": 3,
+   "child_of_the_bridge": 47
+  },
+  "speaks to the lamp directly": {
+   "flats": 947,
+   "did_not_work_before": 6,
+   "at_once": 0.0,
+   "at_once_95": [
+    0.0,
+    0.004
+   ],
+   "dead": 0.0095,
+   "dead_95": [
+    0.005,
+    0.018
+   ],
+   "dead_although_there_is_a_way": 2,
+   "dead_flats": 9,
+   "ms_median": 4682,
+   "ms_p90": 4734,
+   "healed_ms_median": 4682,
+   "healed_ms_p10": 4672,
+   "healed_ms_p90": 4734,
+   "presses_median_healed": 3,
+   "child_of_the_bridge": 47
+  },
+  "asks the bridge for an answer": {
+   "flats": 946,
+   "did_not_work_before": 7,
+   "at_once": 0.0032,
+   "at_once_95": [
+    0.0011,
+    0.0093
+   ],
+   "dead": 0.0095,
+   "dead_95": [
+    0.005,
+    0.018
+   ],
+   "dead_although_there_is_a_way": 0,
+   "dead_flats": 9,
+   "ms_median": 4725,
+   "ms_p90": 4789,
+   "healed_ms_median": 4725,
+   "healed_ms_p10": 4715,
+   "healed_ms_p90": 4789,
+   "presses_median_healed": 3,
+   "child_of_the_bridge": 47
   }
  }
 }
