@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beelab"
+version = "1.0.0"
+description = "What happens in a Zigbee network when somebody switches a smart lamp off at the wall: simulation, frames, button, scenes"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Oleh Kropyva", email = "github@kropyva.com" }]
+dependencies = ["numpy>=2.0", "cryptography>=43", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+pictures = ["matplotlib>=3.9", "pillow>=11"]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+beelab = "beelab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["tools/style"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
