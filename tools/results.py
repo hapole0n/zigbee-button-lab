@@ -44,7 +44,22 @@ def film() -> dict:
             rows.append({"at_ms": round(began - start), "light": p.ok, "ms": round(p.ms), "searched": p.searched})
             net.t = max(net.t, began + PAUSE_MS)
         out[name] = {"before_ms": before, "way_before": way, "presses_after": rows, "way_after": net.way(net.parent, net.bridge)}
+    out["seed"] = 4
+    out["ways_of_400_random_draws_of_the_furniture"] = draws(400)
     return out
+
+
+def draws(n: int) -> dict:
+    """The film shows draw number 4, because its new way is long enough to see. How often is it like that?"""
+    ways: dict[str, int] = {}
+    for seed in range(n):
+        net = Net(example(), "bedroom lamp", Habits(lost_after=1), seed, "hall lamp")
+        net.press()
+        net.switch("hall lamp")
+        net.press()
+        way = " > ".join(net.way(net.parent, net.bridge)) or "none"
+        ways[way] = ways.get(way, 0) + 1
+    return ways
 
 
 def ready() -> dict:

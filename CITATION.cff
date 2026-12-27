@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: Please cite this repository when you use the simulation or the frame builder.
+title: "zigbee-button-lab: what happens in a Zigbee network when a lamp is switched off at the wall"
+type: software
+authors:
+  - given-names: Oleh
+    family-names: Kropyva
+version: 1.0.0
+date-released: "2026-12-27"
+license: MIT
+repository-code: https://github.com/hapole0n/zigbee-button-lab

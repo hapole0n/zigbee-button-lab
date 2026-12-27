@@ -131,6 +131,12 @@
     }
    ],
    "way_after": []
+  },
+  "seed": 4,
+  "ways_of_400_random_draws_of_the_furniture": {
+   "bedroom lamp > bridge": 266,
+   "bedroom lamp > kitchen lamp > bridge": 129,
+   "none": 5
   }
  },
  "signal": {

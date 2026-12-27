@@ -16,7 +16,7 @@ R = json.loads((ROOT / "results.json").read_text(encoding="utf-8"))
 def lamps():
     """Share of flats where the button never works again, against the number of smart lamps."""
     fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.9), sharey=True)
-    rows = (("looks after 3 presses", "the flat as it is", NAVY, "o"), ("socket bought later", "one more socket in the room of the button", GOLD, "s"), ("asks the bridge for an answer", "button waits for an answer from the bridge", TEAL, "^"))
+    rows = (("looks after 3 presses", "as it is", NAVY, "o"), ("socket bought later", "one more socket in the room of the button", GOLD, "s"), ("asks the bridge for an answer", "button waits for an answer from the bridge", TEAL, "^"))
     for ax, place, title in zip(axes, ("concrete flat", "brick house"), ("Flat, 47 to 131 m², concrete walls", "House, 120 to 335 m², brick walls"), strict=True):
         for k, (name, label, colour, mark) in enumerate(rows):
             data = R["lamps"][place]
@@ -30,7 +30,7 @@ def lamps():
     axes[0].set_ylabel("the button never works again, %")
     axes[0].set_ylim(0)
     axes[1].legend(loc="upper right", fontsize=9)
-    okno(fig, ASSETS / "lamps.png", "lamps.csv", "lamp", status=["1000 random flats for every point", "bars: 95 % intervals", "simulation"])
+    okno(fig, ASSETS / "lamps.png", "lamps.csv", "lamp", status=["simulation, 1000 random flats for every point", "bars: 95 % intervals", "only flats where the button worked before and a lamp was its neighbour"])
 
 
 def button():

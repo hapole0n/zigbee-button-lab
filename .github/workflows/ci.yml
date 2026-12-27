@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[pictures,dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - run: beelab heal --events
+      - run: beelab frame colour 11469 5243 5
+      - run: beelab study --flats 100 --wall concrete
+      - run: beelab button --people 2000
+      - run: beelab scenes --late 30
+      - run: python tools/charts.py
