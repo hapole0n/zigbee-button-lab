@@ -24,6 +24,8 @@ SCAN_MS = 15.36 * (2 ** 3 + 1)                                          # one ch
 CHANNELS = 16
 JOIN_WAIT_MS = 491.5                                                    # the button asks for its answer after this time
 ROUTE_WAIT_MS = 1000.0                                                  # ASSUMED patience of a sender without a route
+ANSWER_WAIT_MS = 1600.0                                                 # patience of a button that asks the far end
+ANSWER_BYTES = 45
 MAX_JOIN_COST = 3
 
 
@@ -35,6 +37,7 @@ class Habits:
     wake_ms: float = 5.0
     bridge_ms: float = 40.0         # the bridge decides what the click means, without a cloud
     direct: bool = False            # True: the button speaks to the lamp itself, the bridge is not needed
+    asks: bool = False              # True: the button waits for an answer from the far end, not only from its neighbour
 
 
 @dataclass(frozen=True)
@@ -49,7 +52,7 @@ class Event:
 @dataclass
 class Press:
     ok: bool
-    ms: float                       # from the press to the light, or to the last try
+    ms: float                       # from the press to the light, or until everybody has given up
     searched: bool = False
     events: list[Event] = field(default_factory=list)
 
@@ -72,6 +75,7 @@ class Net:
         self.next: dict[tuple[int, int], int] = {}
         self.log: list[Event] = []
         self.unanswered = 0
+        self.useless: set[int] = set()          # neighbours that took a message which nobody answered (only with Habits.asks)
         best = self.candidates(range(len(self.names)))
         self.parent = self.names.index(parent) if parent else (best[0] if best else None)
 
@@ -164,10 +168,10 @@ class Net:
 
     # button -----------------------------------------------------------------------------------------------------------
     def candidates(self, who) -> list[int]:
-        """Possible parents, best link first."""
+        """Possible parents, best link first. Neighbours without a way come last."""
         b = self.button
         fit = [i for i in who if self.kinds[i] != "button" and self.on[i] and self.cost[b, i] <= MAX_JOIN_COST]
-        return sorted(fit, key=lambda i: -self.dbm[b, i])
+        return sorted(fit, key=lambda i: (i in self.useless, -self.dbm[b, i]))
 
     def search(self) -> bool:
         """The button listens for beacons on its channel, then on all channels, and joins the router it hears best."""
@@ -181,7 +185,7 @@ class Net:
                 if self.hop(self.button, i, REJOIN_BYTES):
                     self.t += JOIN_WAIT_MS
                     if self.hop(self.button, i, 12) and self.hop(i, self.button, REJOIN_BYTES):
-                        self.parent, self.unanswered = i, 0
+                        self.parent = i
                         self.note("joined", self.button, i)
                         return True
         self.note("nobody", self.button)
@@ -200,22 +204,42 @@ class Net:
         self.note("light" if done else "silent", self.target)
         return done
 
+    def answered(self) -> bool:
+        """The answer of the far end on its way back to the button."""
+        return self.send(self.target if self.habits.direct else self.bridge, self.parent, ANSWER_BYTES) and self.hop(self.parent, self.button, ANSWER_BYTES)
+
     def press(self) -> Press:
         start, first, searched = self.t, len(self.log), False
         self.note("wake", self.button)
         self.t += self.habits.wake_ms
         there = self.parent is not None and self.hop(self.button, self.parent)
-        if there:
-            self.unanswered = 0
-        else:
-            self.unanswered += 1
-            if self.unanswered >= self.habits.lost_after:
-                searched = True
-                there = self.search() and self.hop(self.button, self.parent)
+        if not there and self.unanswered + 1 >= self.habits.lost_after:
+            searched = True
+            there = self.search() and self.hop(self.button, self.parent)
         ok = there and self.deliver()
+        light = self.t
         if not there:
             self.note("silent", self.target)
-        return Press(ok, self.t - start, searched, self.log[first:])
+        if self.habits.asks and there and not (ok and self.answered()):
+            self.t = max(self.t, start + ANSWER_WAIT_MS)
+            self.useless.add(self.parent)
+            self.parent, there = None, False
+        elif ok:
+            self.useless.clear()
+        self.unanswered = 0 if there else self.unanswered + 1
+        return Press(ok, light - start, searched, self.log[first:])
+
+    def connected(self) -> bool:
+        """Is there any chain of good links from the button to the bridge and from there to the lamp?"""
+        good = (self.cost <= MAX_JOIN_COST) & np.outer(self.on, self.on)
+        reach, todo = {self.bridge}, [self.bridge]
+        while todo:
+            u = todo.pop()
+            for v in np.flatnonzero(good[u]):
+                if v not in reach and self.kinds[v] != "button":
+                    reach.add(int(v))
+                    todo.append(int(v))
+        return self.target in reach and any(good[self.button, i] for i in reach)
 
     def switch(self, name: str, on: bool = False):
         """The wall switch: the lamp has no power, its radio is silent and nobody is told."""

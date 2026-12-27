@@ -1,0 +1,189 @@
+{
+ "frames": {
+  "sizes": {
+   "off": {
+    "open": 30,
+    "encrypted": 48,
+    "on_the_air_us": 1728
+   },
+   "on": {
+    "open": 30,
+    "encrypted": 48,
+    "on_the_air_us": 1728
+   },
+   "toggle": {
+    "open": 30,
+    "encrypted": 48,
+    "on_the_air_us": 1728
+   },
+   "level": {
+    "open": 33,
+    "encrypted": 51,
+    "on_the_air_us": 1824
+   },
+   "colour": {
+    "open": 36,
+    "encrypted": 54,
+    "on_the_air_us": 1920
+   },
+   "white": {
+    "open": 34,
+    "encrypted": 52,
+    "on_the_air_us": 1856
+   }
+  },
+  "unseen_damage_48_bytes": {
+   "bits": 384,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 25248,
+   "4_possible": 891881376
+  }
+ },
+ "film": {
+  "with_kitchen_lamp": {
+   "before_ms": [
+    138,
+    62
+   ],
+   "way_before": [
+    "hall lamp",
+    "bridge"
+   ],
+   "presses_after": [
+    {
+     "at_ms": 0,
+     "light": false,
+     "ms": 28,
+     "searched": false
+    },
+    {
+     "at_ms": 2000,
+     "light": false,
+     "ms": 36,
+     "searched": false
+    },
+    {
+     "at_ms": 4000,
+     "light": true,
+     "ms": 855,
+     "searched": true
+    },
+    {
+     "at_ms": 6000,
+     "light": true,
+     "ms": 65,
+     "searched": false
+    },
+    {
+     "at_ms": 8000,
+     "light": true,
+     "ms": 66,
+     "searched": false
+    }
+   ],
+   "way_after": [
+    "bedroom lamp",
+    "kitchen lamp",
+    "bridge"
+   ]
+  },
+  "without_kitchen_lamp": {
+   "before_ms": [
+    200,
+    62
+   ],
+   "way_before": [
+    "hall lamp",
+    "bridge"
+   ],
+   "presses_after": [
+    {
+     "at_ms": 0,
+     "light": false,
+     "ms": 25,
+     "searched": false
+    },
+    {
+     "at_ms": 2000,
+     "light": false,
+     "ms": 31,
+     "searched": false
+    },
+    {
+     "at_ms": 4000,
+     "light": false,
+     "ms": 3699,
+     "searched": true
+    },
+    {
+     "at_ms": 7699,
+     "light": false,
+     "ms": 3009,
+     "searched": false
+    },
+    {
+     "at_ms": 10708,
+     "light": false,
+     "ms": 3008,
+     "searched": false
+    }
+   ],
+   "way_after": []
+  }
+ },
+ "signal": {
+  "seed": 4,
+  "noise_dbm": -96.0,
+  "dbm": {
+   "hall lamp - bridge": -85.7,
+   "bedroom lamp - bridge": -102.5,
+   "bedroom lamp - hall lamp": -75.9,
+   "button - bridge": -93.2,
+   "button - hall lamp": -74.3,
+   "button - bedroom lamp": -53.9,
+   "kitchen lamp - bridge": -73.1,
+   "kitchen lamp - hall lamp": -70.3,
+   "kitchen lamp - bedroom lamp": -89.2,
+   "kitchen lamp - button": -86.4
+  }
+ },
+ "scenes": {
+  "set": [
+   [
+    60.0,
+    "Outlet1"
+   ],
+   [
+    122.0,
+    "Outlet2"
+   ],
+   [
+    190.0,
+    "lamp"
+   ]
+  ],
+  "late_30_s": [
+   [
+    90,
+    "Outlet1"
+   ],
+   [
+    152,
+    "Outlet2"
+   ],
+   [
+    220,
+    "lamp"
+   ]
+  ],
+  "estimated_in_class": {
+   "press_to_relay_s": [
+    3,
+    10
+   ],
+   "delayed_scenes_late_by_more_than_s": 30
+  }
+ }
+}

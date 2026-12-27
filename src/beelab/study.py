@@ -19,6 +19,7 @@ class Outcome:
     first: bool         # the first press after it gave light in less than half a second
     presses: int        # number of the press that gave light, 0 if none did
     ms: float           # from the first press to the light, nan if there was none
+    way: bool = True    # good links connect the button, the bridge and the lamp, whether the button uses them or not
 
 
 def interval(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -54,14 +55,14 @@ def trial(flat: Flat, parent: str, target: str, off: str | None, habits: Habits,
     before = any([net.press().ok for _ in range(3)][1:])
     if off:
         net.switch(off)
-    start = net.t
+    start, way = net.t, net.connected()
     for i in range(1, PRESSES + 1):
         began = net.t
         p = net.press()
         if p.ok:
-            return Outcome(before, i == 1 and bool(p.ms < 500), i, float(net.t - start))
+            return Outcome(before, i == 1 and bool(p.ms < 500), i, float(began + p.ms - start), way)
         net.t = max(net.t, began + PAUSE_MS)
-    return Outcome(before, False, 0, float("nan"))
+    return Outcome(before, False, 0, float("nan"), way)
 
 
 def summary(outcomes: list[Outcome]) -> dict:
@@ -75,6 +76,7 @@ def summary(outcomes: list[Outcome]) -> dict:
 
     return {"flats": n, "did_not_work_before": len(outcomes) - n, "at_once": round(first / n, 4), "at_once_95": [round(x, 4) for x in interval(first, n)],
             "dead": round(dead / n, 4), "dead_95": [round(x, 4) for x in interval(dead, n)],
+            "dead_although_there_is_a_way": sum(o.presses == 0 and o.way for o in use), "dead_flats": dead,
             "ms_median": q(ms, 50), "ms_p90": q(ms, 90), "healed_ms_median": q(late, 50), "healed_ms_p10": q(late, 10), "healed_ms_p90": q(late, 90),
             "presses_median_healed": q(np.array([o.presses for o in use if o.presses and not o.first]), 50)}
 
@@ -93,6 +95,7 @@ VARIANTS = {
     "never looks, paired through a socket": Variant(Habits(lost_after=10 ** 6), 1, True),
     "socket bought later": Variant(Habits(lost_after=3), 1),
     "speaks to the lamp directly": Variant(Habits(lost_after=3, direct=True)),
+    "asks the bridge for an answer": Variant(Habits(lost_after=3, asks=True)),
 }
 
 
