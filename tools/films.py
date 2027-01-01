@@ -403,7 +403,7 @@ def heal():
 def help_():
     film, stage = Film("help"), Stage(264, 196, 36.5, 96, soft=5)
     plans = (("1. never looks", Habits(lost_after=10 ** 6), 0, "hall lamp"), ("2. looks after three presses", Habits(lost_after=3), 0, "hall lamp"),
-             ("3. paired at a socket", Habits(lost_after=10 ** 6), 1, "socket 1"))
+             ("3. paired at a smart socket", Habits(lost_after=10 ** 6), 1, "socket 1"))
     runs = []
     for title, habits, count, parent in plans:
         net = Net(sockets(example(), count), "bedroom lamp", habits, SEED, parent)
@@ -423,7 +423,7 @@ def help_():
         s = Ostry(840, 376, o.TEAL)
         hall = WARM if t < -.6 else None if t > -.45 else tuple(.5 * c for c in WARM)
         for n, (title, rows, parent) in enumerate(runs):
-            c = s.window(6 + 278 * n, 6, 272, 304, title, "lamp")
+            c = s.window(6 + 278 * n, 4, 272, 308, title, "lamp", status=["simulation, times are calculated"])
             b = Box(c.x, c.y, 264, 196)
             k = int(t // 2) if t >= 0 else -1
             after = t - 2 * k if k >= 0 else 0
@@ -454,7 +454,7 @@ def help_():
                 ring(s, at("button"), 150 * rings - 12 * q, YELLOW, b, 1)
             if n == 2:
                 x, y = at("socket 1")
-                tag(s, x, y - 14, "socket")
+                tag(s, x, y - 14, "smart socket")
             if hall is None:
                 x, y = at("hall lamp")
                 tag(s, x + 10, y - 27, "no power", False)
