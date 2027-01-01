@@ -16,7 +16,8 @@ R = json.loads((ROOT / "results.json").read_text(encoding="utf-8"))
 def lamps():
     """Share of flats where the button never works again, against the number of smart lamps."""
     fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.9), sharey=True)
-    rows = (("looks after 3 presses", "as it is", NAVY, "o"), ("socket bought later", "one more socket in the room of the button", GOLD, "s"), ("asks the bridge for an answer", "button waits for an answer from the bridge", TEAL, "^"))
+    rows = (("looks after 3 presses", "button looks after three presses", NAVY, "o"), ("socket bought later", "the same, one more smart socket in its room", GOLD, "s"),
+            ("asks the bridge for an answer", "the same, and it waits for an answer from the bridge", TEAL, "^"))
     for ax, place, title in zip(axes, ("concrete flat", "brick house"), ("Flat, 47 to 131 m², concrete walls", "House, 120 to 335 m², brick walls"), strict=True):
         for k, (name, label, colour, mark) in enumerate(rows):
             data = R["lamps"][place]
@@ -45,24 +46,25 @@ def button():
     ax.set_xlabel("how long the button waits for a second press, ms")
     ax.axvline(350, color=GRAY, linewidth=1, linestyle="--")
     best = next(r for r in rows if r["window_ms"] == 350)
-    ax.annotate(f"350 ms: {100 * best['double_wrong']:.1f} % and {100 * best['two_clicks_wrong']:.1f} %\nbut every single click comes {best['click_delay_ms']:.0f} ms\nafter the finger went down", (350, 2), (375, 26), arrowprops=dict(arrowstyle="->", color="black"), fontsize=10)
+    ax.annotate(f"350 ms: {100 * best['double_wrong']:.1f} % and {100 * best['two_clicks_wrong']:.1f} %\nbut a single click comes {best['click_delay_ms']:.0f} ms (median)\nafter the finger went down", (350, 2), (375, 26), arrowprops=dict(arrowstyle="->", color="black"), fontsize=10)
     ax.legend(loc="upper right")
     okno(fig, ASSETS / "button.png", "button.csv", "chart", status=["20 000 assumed people", "timing of fingers is assumed, not measured"], szer=1480)
 
 
 def scenes():
-    """The three delayed scenes: set, and at least 30 s late as in class."""
+    """The three delayed scenes of the button, each from its own press: as set, and more than 30 s late as in class."""
     fig, ax = plt.subplots(figsize=(9.4, 2.9))
     names = {"Outlet1": "click, relay channel 1", "Outlet2": "double click, relay channel 2", "lamp": "long press, lamp"}
     start = {"Outlet1": 0, "Outlet2": 2, "lamp": 10}
     for row, ((t, device), (late, _)) in enumerate(zip(R["scenes"]["set"], R["scenes"]["late_30_s"], strict=True)):
-        ax.barh(-row, t - start[device], left=start[device], height=.5, color=GOLD, edgecolor="black", linewidth=.8, label="on, as set" if row == 0 else None)
-        ax.barh(-row, late - t, left=t, height=.5, color="#ffffff", edgecolor=RED, hatch="////", linewidth=.8, label="still on in class: more than 30 s longer" if row == 0 else None)
-        ax.text(late + 4, -row, f"set to {int(t) // 60}:{int(t) % 60:02d}, in class later than {int(late) // 60}:{int(late) % 60:02d}", va="center", fontsize=9.5)
+        wait, extra = t - start[device], late - t
+        ax.barh(-row, wait, height=.5, color=GOLD, edgecolor="black", linewidth=.8, label="on, as set" if row == 0 else None)
+        ax.barh(-row, extra, left=wait, height=.5, color="#ffffff", edgecolor=RED, hatch="////", linewidth=.8, label="still on in class: more than 30 s longer" if row == 0 else None)
+        ax.text(wait + extra + 4, -row, f"set to {wait / 60:.0f} min, in class more than {extra:.0f} s later", va="center", fontsize=9.5)
     ax.set_yticks([0, -1, -2], names.values())
     ax.set_xticks(range(0, 301, 30), [f"{t // 60}:{t % 60:02d}" for t in range(0, 301, 30)])
     ax.set_xlim(0, 320)
-    ax.set_xlabel("time after the first press, minutes")
+    ax.set_xlabel("time after the press, minutes")
     ax.grid(axis="y", visible=False)
     ax.legend(loc="upper right", fontsize=9)
     okno(fig, ASSETS / "scenes.png", "lab5.yaml", "clock", status=["scenes of laboratory 5 with their delays", "30 s: estimated by the group, nobody used a stopwatch"])
