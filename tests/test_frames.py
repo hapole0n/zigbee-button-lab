@@ -33,6 +33,16 @@ def test_encryption_known_answer():
     assert out.hex().upper() == "1A55A36ABB6C610D066B3375649CEF10D4664ECAD854A80A895CC1D8FF9469"
 
 
+@pytest.mark.parametrize(("c", "counter", "whole"), [
+    (Command("toggle"), 1, "61882F621A073C215B48020000215B1E9028010000000100000000000002002932BF30EC47748BC9E7475CB00609CC53"),
+    (Command("colour", (11469, 5243, 5)), 7, "61882F621A073C215B48020000215B1E9028070000000100000000000002001F37B1269DC1E523385D2B0812D2479A52FAA57ADBF6C8"),
+])
+def test_whole_encrypted_frame_from_a_second_implementation(c, counter, whole):
+    """Both frames come from another program with its own AES and CCM*. build and explain alone would not notice a wrong nonce, they share it."""
+    assert build(c, Security(KEY, counter=counter)).hex().upper() == whole
+    assert parse(bytes.fromhex(whole), KEY) == c
+
+
 @pytest.mark.parametrize("c", ALL)
 @pytest.mark.parametrize("security", [None, SEC])
 def test_there_and_back(c, security):
