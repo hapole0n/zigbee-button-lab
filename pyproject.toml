@@ -33,3 +33,4 @@ ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tools"]          # the tests compare tools/results.py with results.json

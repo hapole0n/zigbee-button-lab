@@ -24,7 +24,7 @@ SCAN_MS = 15.36 * (2 ** 3 + 1)                                          # one ch
 CHANNELS = 16
 JOIN_WAIT_MS = 491.5                                                    # the button asks for its answer after this time
 ROUTE_WAIT_MS = 1000.0                                                  # ASSUMED patience of a sender without a route
-ANSWER_WAIT_MS = 1600.0                                                 # patience of a button that asks the far end
+ANSWER_WAIT_MS = 1600.0                                                 # ASSUMED patience of a button that asks the far end
 ANSWER_BYTES = 45
 MAX_JOIN_COST = 3
 
@@ -95,6 +95,8 @@ class Net:
         air = (size + PHY_BYTES) * BYTE_US / 1000
         arrived = False
         for i in range(ATTEMPTS):
+            # ASSUMED: the wait grows with every repeat, from 2^3 to 2^5 steps. As far as known, the standard starts every repeat with
+            # 2^3 again. The film would then give up after 20 ms instead of 28 and find its light after 835 ms instead of 855.
             self.t += self.rng.integers(2 ** min(3 + i, 5)) * 0.32 + 0.128 + 0.192
             self.note("send", a, b, air)
             self.t += air

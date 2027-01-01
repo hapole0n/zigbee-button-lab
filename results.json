@@ -32,6 +32,13 @@
     "on_the_air_us": 1856
    }
   },
+  "bytes_of_one_click": {
+   "MAC": 11,
+   "NWK": 8,
+   "SEC": 18,
+   "APS": 8,
+   "ZCL": 3
+  },
   "unseen_damage_48_bytes": {
    "bits": 384,
    "1": 0,
@@ -87,7 +94,21 @@
     "bedroom lamp",
     "kitchen lamp",
     "bridge"
-   ]
+   ],
+   "third_press_begins_ms": {
+    "wake": 0,
+    "send": 7,
+    "lost": 10,
+    "scan": 34,
+    "beacon": 172,
+    "confirmed": 176,
+    "joined": 675,
+    "old way": 680,
+    "ask": 702,
+    "answer": 799,
+    "bridge": 806,
+    "light": 855
+   }
   },
   "without_kitchen_lamp": {
    "before_ms": [
@@ -130,9 +151,23 @@
      "searched": false
     }
    ],
-   "way_after": []
+   "way_after": [],
+   "third_press_begins_ms": {
+    "wake": 0,
+    "send": 6,
+    "lost": 9,
+    "scan": 32,
+    "beacon": 171,
+    "confirmed": 173,
+    "joined": 671,
+    "old way": 676,
+    "ask": 699,
+    "no route": 3699,
+    "silent": 3699
+   }
   },
   "seed": 4,
+  "join_wait_ms": 491.5,
   "ways_of_400_random_draws_of_the_furniture": {
    "bedroom lamp > bridge": 266,
    "bedroom lamp > kitchen lamp > bridge": 129,
@@ -143,16 +178,21 @@
   "seed": 4,
   "noise_dbm": -96.0,
   "dbm": {
-   "hall lamp - bridge": -85.7,
-   "bedroom lamp - bridge": -102.5,
+   "hall lamp - bridge": -86.0,
+   "bedroom lamp - bridge": -102.6,
    "bedroom lamp - hall lamp": -75.9,
-   "button - bridge": -93.2,
-   "button - hall lamp": -74.3,
-   "button - bedroom lamp": -53.9,
-   "kitchen lamp - bridge": -73.1,
-   "kitchen lamp - hall lamp": -70.3,
-   "kitchen lamp - bedroom lamp": -89.2,
-   "kitchen lamp - button": -86.4
+   "button - bridge": -92.8,
+   "button - hall lamp": -74.9,
+   "button - bedroom lamp": -54.1,
+   "kitchen lamp - bridge": -73.8,
+   "kitchen lamp - hall lamp": -70.8,
+   "kitchen lamp - bedroom lamp": -89.0,
+   "kitchen lamp - button": -92.6
+  },
+  "without_walls": {
+   "signal_falls_to_the_noise_at_m": 226,
+   "frames_that_arrive_there": 0.934,
+   "good_enough_for_a_parent_up_to_m": 244
   }
  },
  "ready": {
@@ -162,6 +202,10 @@
   "later_ms_median": 56.2,
   "later_ms_p99": 61.8,
   "rooms_mean": 7.0,
+  "rooms_min_max": [
+   4,
+   13
+  ],
   "lamps_mean": 5.0,
   "area_m2": [
    47,
@@ -1457,6 +1501,200 @@
    }
   }
  },
+ "assumptions": {
+  "wall 12 dB": {
+   "2": {
+    "flats": 707,
+    "did_not_work_before": 56,
+    "at_once": 0.0,
+    "at_once_95": [
+     0.0,
+     0.0054
+    ],
+    "dead": 0.133,
+    "dead_95": [
+     0.1099,
+     0.16
+    ],
+    "dead_although_there_is_a_way": 0,
+    "dead_flats": 94,
+    "ms_median": 4719,
+    "ms_p90": 4727,
+    "healed_ms_median": 4719,
+    "healed_ms_p10": 4712,
+    "healed_ms_p90": 4727,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 237
+   },
+   "6": {
+    "flats": 977,
+    "did_not_work_before": 0,
+    "at_once": 0.0,
+    "at_once_95": [
+     0.0,
+     0.0039
+    ],
+    "dead": 0.002,
+    "dead_95": [
+     0.0006,
+     0.0074
+    ],
+    "dead_although_there_is_a_way": 1,
+    "dead_flats": 2,
+    "ms_median": 4725,
+    "ms_p90": 4749,
+    "healed_ms_median": 4725,
+    "healed_ms_p10": 4716,
+    "healed_ms_p90": 4749,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 23
+   }
+  },
+  "as assumed": {
+   "2": {
+    "flats": 630,
+    "did_not_work_before": 133,
+    "at_once": 0.0,
+    "at_once_95": [
+     0.0,
+     0.0061
+    ],
+    "dead": 0.1937,
+    "dead_95": [
+     0.1647,
+     0.2263
+    ],
+    "dead_although_there_is_a_way": 0,
+    "dead_flats": 122,
+    "ms_median": 4719,
+    "ms_p90": 4727,
+    "healed_ms_median": 4719,
+    "healed_ms_p10": 4712,
+    "healed_ms_p90": 4727,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 237
+   },
+   "6": {
+    "flats": 984,
+    "did_not_work_before": 0,
+    "at_once": 0.0,
+    "at_once_95": [
+     0.0,
+     0.0039
+    ],
+    "dead": 0.0081,
+    "dead_95": [
+     0.0041,
+     0.016
+    ],
+    "dead_although_there_is_a_way": 1,
+    "dead_flats": 8,
+    "ms_median": 4726,
+    "ms_p90": 4799,
+    "healed_ms_median": 4726,
+    "healed_ms_p10": 4717,
+    "healed_ms_p90": 4799,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 16
+   }
+  },
+  "wall 18 dB": {
+   "2": {
+    "flats": 521,
+    "did_not_work_before": 211,
+    "at_once": 0.0,
+    "at_once_95": [
+     0.0,
+     0.0073
+    ],
+    "dead": 0.2572,
+    "dead_95": [
+     0.2215,
+     0.2964
+    ],
+    "dead_although_there_is_a_way": 0,
+    "dead_flats": 134,
+    "ms_median": 4720,
+    "ms_p90": 4728,
+    "healed_ms_median": 4720,
+    "healed_ms_p10": 4713,
+    "healed_ms_p90": 4728,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 268
+   },
+   "6": {
+    "flats": 973,
+    "did_not_work_before": 11,
+    "at_once": 0.0,
+    "at_once_95": [
+     0.0,
+     0.0039
+    ],
+    "dead": 0.0277,
+    "dead_95": [
+     0.0191,
+     0.0401
+    ],
+    "dead_although_there_is_a_way": 12,
+    "dead_flats": 27,
+    "ms_median": 4727,
+    "ms_p90": 4829,
+    "healed_ms_median": 4727,
+    "healed_ms_p10": 4717,
+    "healed_ms_p90": 4829,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 16
+   }
+  },
+  "noise -90 dBm": {
+   "2": {
+    "flats": 520,
+    "did_not_work_before": 211,
+    "at_once": 0.0,
+    "at_once_95": [
+     0.0,
+     0.0073
+    ],
+    "dead": 0.2577,
+    "dead_95": [
+     0.222,
+     0.297
+    ],
+    "dead_although_there_is_a_way": 0,
+    "dead_flats": 134,
+    "ms_median": 4720,
+    "ms_p90": 4728,
+    "healed_ms_median": 4720,
+    "healed_ms_p10": 4713,
+    "healed_ms_p90": 4728,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 269
+   },
+   "6": {
+    "flats": 971,
+    "did_not_work_before": 11,
+    "at_once": 0.0,
+    "at_once_95": [
+     0.0,
+     0.0039
+    ],
+    "dead": 0.0278,
+    "dead_95": [
+     0.0192,
+     0.0402
+    ],
+    "dead_although_there_is_a_way": 12,
+    "dead_flats": 27,
+    "ms_median": 4727,
+    "ms_p90": 4829,
+    "healed_ms_median": 4727,
+    "healed_ms_p10": 4717,
+    "healed_ms_p90": 4829,
+    "presses_median_healed": 3,
+    "child_of_the_bridge": 18
+   }
+  }
+ },
  "button": {
   "people_are": "assumed, not measured",
   "per_window": [
@@ -1559,7 +1797,8 @@
     3,
     10
    ],
-   "delayed_scenes_late_by_more_than_s": 30
+   "button_scenes_late_by_more_than_s": 30,
+   "telephone_scenes": "about 1 minute, as set"
   }
  },
  "helps brick": {

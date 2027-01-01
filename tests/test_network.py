@@ -50,6 +50,12 @@ def test_loss_of_free_space_and_of_a_wall():
     assert np.array_equal(thin, thin.T)
 
 
+def test_another_loss_of_the_wall_replaces_the_usual_one():
+    usual, same, more = (received_dbm(replace(example("brick"), radio=replace(QUIET, wall_db=db))) for db in (None, 8.0, 18.0))
+    a, b = example().index("bedroom lamp"), example().index("bridge")
+    assert np.array_equal(usual, same) and usual[a, b] - more[a, b] == pytest.approx(2 * 10)       # two walls, 10 dB more each
+
+
 def test_bit_error_limits():
     e = bit_error(np.arange(-40, 11))
     assert e[0] == pytest.approx(0.5, abs=0.01)

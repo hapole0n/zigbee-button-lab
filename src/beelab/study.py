@@ -1,12 +1,12 @@
 """Statistics over many random flats: somebody switches a lamp off at the wall, somebody else presses the button."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import sqrt
 
 import numpy as np
 
-from .flat import Flat, Node, random_flat
+from .flat import Flat, Node, Radio, random_flat
 from .network import Habits, Net
 
 PRESSES = 10            # after so many presses without light the button counts as dead
@@ -38,10 +38,12 @@ def sockets(flat: Flat, count: int) -> Flat:
     return flat.with_nodes(*[Node(f"socket {i + 1}", "socket", r.x + 0.3 * r.w, r.y + r.h - 0.15, r.name) for i, r in enumerate(order[:count])])
 
 
-def scene(number: int, wall: str, lamps: int | None = None, scale: float = 1.0) -> tuple[Flat, str, str] | None:
+def scene(number: int, wall: str, lamps: int | None = None, scale: float = 1.0, radio: Radio | None = None) -> tuple[Flat, str, str] | None:
     """Random flat number so and so, the lamp that is the parent of the button, and another lamp that the button controls."""
     rng = np.random.default_rng([2026, number])
     flat = random_flat(rng, wall, lamps, scale)
+    if radio:
+        flat = replace(flat, radio=radio)
     net = Net(flat, "bridge", seed=number)
     if net.parent is None or net.kinds[net.parent] != "lamp":
         return None                                     # the button is a child of the bridge, a lamp cannot take its parent away
@@ -99,12 +101,13 @@ VARIANTS = {
 }
 
 
-def study(flats: int, wall: str, variants=("looks after 3 presses",), off: str = "parent", lamps: int | None = None, scale: float = 1.0) -> dict[str, dict]:
-    """The same flats for every variant. off: parent, other (a lamp that is neither parent nor target) or none."""
+def study(flats: int, wall: str, variants=("looks after 3 presses",), off: str = "parent", lamps: int | None = None, scale: float = 1.0,
+          radio: Radio | None = None) -> dict[str, dict]:
+    """The same flats for every variant. off: parent, other (a lamp that is neither parent nor target) or none. radio: other assumed values."""
     out: dict[str, list[Outcome]] = {v: [] for v in variants}
     child_of_bridge = 0
     for k in range(flats):
-        s = scene(k, wall, lamps, scale)
+        s = scene(k, wall, lamps, scale, radio)
         if s is None:
             child_of_bridge += 1
             continue

@@ -24,7 +24,7 @@ class Room:
 
 @dataclass(frozen=True)
 class Node:
-    """kind: bridge, lamp, socket or button. Only a lamp can lose its power at the wall switch."""
+    """kind: bridge, lamp, socket (a smart one, it passes messages on like a lamp) or button. Only a lamp can lose its power at the wall switch."""
 
     name: str
     kind: str
@@ -48,6 +48,7 @@ class Radio:
     exponent: float = 2.2
     noise_dbm: float = -96.0            # receiver noise and Wi-Fi of the neighbours together
     spread_db: float = 4.0              # furniture and reflections, fixed for each pair
+    wall_db: float | None = None        # loss of one inner wall, None: the value of WALL_DB
 
 
 @dataclass(frozen=True)
@@ -106,13 +107,14 @@ def bit_error(snr_db):
 def received_dbm(flat: Flat, seed: int = 0) -> np.ndarray:
     """Power at every receiver from every sender. Furniture is drawn once for each pair, the same in both directions."""
     r, n, segs = flat.radio, len(flat.nodes), walls(flat.rooms)
+    wall = WALL_DB[flat.wall] if r.wall_db is None else r.wall_db
     out = np.full((n, n), -np.inf)
     for i, a in enumerate(flat.nodes):
         for j in range(i):
             b = flat.nodes[j]
             d = max(0.5, hypot(a.x - b.x, a.y - b.y))
             luck = np.random.default_rng([seed, j, i]).normal(0, r.spread_db)
-            loss = r.loss_1m_db + 10 * r.exponent * log10(d) + WALL_DB[flat.wall] * crossed((a.x, a.y), (b.x, b.y), segs) + luck
+            loss = r.loss_1m_db + 10 * r.exponent * log10(d) + wall * crossed((a.x, a.y), (b.x, b.y), segs) + luck
             out[i, j] = out[j, i] = r.power_dbm + r.antennas_db - loss
     return out
 

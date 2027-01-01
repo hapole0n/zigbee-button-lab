@@ -16,8 +16,9 @@ scenes:
   all off:       {press: long,   do: [{Outlet1: off, Outlet2: off, lamp: off}]}
 # What the report says about time. Estimated by the group, nobody used a stopwatch.
 estimated:
-  press_to_relay_s: [3, 10]
-  delayed_scenes_late_by_more_than_s: 30
+  press_to_relay_s: [3, 10]                          # from a press of the button to the click of the relay
+  button_scenes_late_by_more_than_s: 30              # the three scenes with 1, 2 and 3 minutes, started with the button
+  telephone_scenes: about 1 minute, as set           # Led_1min_on and Led_1min_off, started in the telephone
 # Clock of the history of the button, three presses of the test.
 history:
   - {time: "15:48:20", press: click}
