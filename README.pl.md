@@ -154,9 +154,9 @@ W Windows środowisko włącza `.venv\Scripts\activate`. `python tools/results.p
 - Nie zmierzono żadnej prawdziwej sieci. Założone są: tłumienie ściany (3, 8 i 15 dB), szum (-96 dBm), meble (rozrzut 4 dB), moc nadawania (4 dBm), anteny (-8 dB), spadek sygnału z odległością (wykładnik 2,2), przerwa, która rośnie przy każdym powtórzeniu, cierpliwość urządzeń (1 i 1,6 s), 5 ms na obudzenie przycisku, 40 ms dla bramy, 2 s między naciśnięciami i szybkość palców. Te wartości są w [flat.py](src/beelab/flat.py), [network.py](src/beelab/network.py), [study.py](src/beelab/study.py) i [button.py](src/beelab/button.py), tam można je zmienić.
 - Prawdziwe przyciski różnią się między sobą. Nie wiadomo, co przycisk z zajęć robi po zgubionej wiadomości, bo tego nie sprawdziliśmy.
 - Drzwi liczą się jak ściany, wszystkie pokoje są na jednym piętrze, a dwa urządzenia nigdy nie mówią jednocześnie. W sieci z dużym ruchem i wieloma sieciami Wi-Fi obok będzie gorzej.
+- Program rozumie jeden rodzaj ramki z danymi. Niczego nie nagrywa i nie rozmawia ze sprzętem.
 - Bez ścian symulowany sygnał zrównuje się z założonym szumem dopiero na 226 m i 93 % ramek nadal tam dociera. Dla małych urządzeń to wynik optymistyczny, więc prawdziwe połączenia mogą zerwać się wcześniej.
 - Mieszkania są losowymi prostokątami, mają od 4 do 13 pokoi i nie opisują prawdziwych domów. Średnio jest w nich 7 pokoi i 5 inteligentnych lamp.
-- Program rozumie jeden rodzaj ramki z danymi. Niczego nie nagrywa i nie rozmawia ze sprzętem.
 
 Pomysły na później: nagrać prawdziwe ramki odbiornikiem USB i podać je programowi, zmierzyć prawdziwy przycisk przy zgaszonej lampie, dodać kilka pięter i stronę, na której lampy ustawia się myszą.
 
