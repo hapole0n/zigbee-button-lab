@@ -40,12 +40,19 @@ def test_one_press_starts_every_scene_that_waits_for_it():
 @pytest.mark.parametrize(("words", "text"), [
     (["heal"], "way: button > bedroom lamp > kitchen lamp > bridge"), (["heal", "--no-kitchen", "--events"], "no route"),
     (["frame", "colour", "11469", "5243", "5"], "colour x"), (["frame", "on", "--open"], "30 bytes"),
-    (["scenes", "--late", "30"], "3:40"), (["button", "--people", "200"], "window 300 ms"), (["study", "--flats", "3"], "at_once"),
+    (["scenes", "--late", "30"], "3:40"), (["heal", "--events"], "ask        bedroom lamp"), (["button", "--people", "200"], "window 300 ms"), (["study", "--flats", "3"], "at_once"),
 ])
 def test_command_line(words, text, capsys, monkeypatch):
     monkeypatch.chdir(Path(__file__).parent.parent)
     main(words)
     assert text in capsys.readouterr().out
+
+
+def test_events_are_printed_in_the_order_of_time(capsys):
+    main(["heal", "--events"])
+    for press in capsys.readouterr().out.split("press ")[1:]:
+        t = [float(line.split()[0]) for line in press.splitlines()[1:] if line.startswith("   ")]
+        assert len(t) > 5 and t == sorted(t)
 
 
 def test_command_line_explains_what_it_built(capsys):

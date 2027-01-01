@@ -38,7 +38,7 @@ def heal(a):
         why = "nobody finds a way to the bridge" if any(e.kind == "no route" for e in p.events) else "the neighbour does not answer"
         print(f"press {i - 2 if i > 2 else i} {clock}" + (f"light after {p.ms:.0f} ms, way: {way}" if p.ok else f"nothing, {why} ({p.ms:.0f} ms)"))
         if a.events:
-            for e in p.events:
+            for e in sorted(p.events, key=lambda e: e.t):
                 print(f"   {e.t - began:9.2f} ms  {e.kind:10} {e.a:13} {e.b}")
         net.t = max(net.t, began + PAUSE_MS)
 
@@ -65,7 +65,7 @@ def main(argv=None):
     p.add_argument("--wall", choices=WALL_DB, default="brick")
     p.add_argument("--off", choices=["parent", "other", "none"], default="parent")
     p = sub.add_parser("button", help="waiting time against wrong answers")
-    p.add_argument("--people", type=int, default=5000)
+    p.add_argument("--people", type=int, default=20000)
     p = sub.add_parser("scenes", help="the three delayed scenes of the laboratory")
     p.add_argument("--file", type=Path, default=Path("data/lab5.yaml"))
     p.add_argument("--late", type=float, default=0.0)
