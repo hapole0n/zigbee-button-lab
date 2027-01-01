@@ -6,6 +6,6 @@ authors:
   - given-names: Oleh
     family-names: Kropyva
 version: 1.0.0
-date-released: "2026-12-27"
+date-released: "2027-01-01"
 license: MIT
 repository-code: https://github.com/hapole0n/zigbee-button-lab
